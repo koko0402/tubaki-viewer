@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>椿 フィギュア版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* レイアウト：左に大きなビューア、右に見る角度とデータ。狭い画面では縦1列 */
+:root {
+  --bg: #f3f1f6;
+  --surface: #ffffff;
+  --stage: #e7e3ee;
+  --fg: #221d2a;
+  --muted: #6b6476;
+  --line: #d9d3e2;
+  --accent: #6d00bb;        /* 元イラストの背景の紫 */
+  --accent-soft: #efe4f8;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17141c; --surface: #211d28; --stage: #2a2433; --fg: #f1edf6; --muted: #a79fb3;
+    --line: #3a3346; --accent: #c48bff; --accent-soft: #33244a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17141c; --surface: #211d28; --stage: #2a2433; --fg: #f1edf6; --muted: #a79fb3;
+  --line: #3a3346; --accent: #c48bff; --accent-soft: #33244a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; display: grid; gap: 20px; }
+header { display: grid; gap: 4px; }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 900; letter-spacing: .02em; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 62ch; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--stage); border-radius: 18px; overflow: hidden; position: relative; }
+model-viewer { width: 100%; height: min(78vh, 760px); min-height: 420px; --poster-color: transparent; background: var(--stage); }
+.status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
+.status[hidden] { display: none; }
+.status span { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; max-width: 34ch; }
+.quality { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.quality button { font: inherit; font-size: 13px; font-weight: 700; padding: 9px 6px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--fg); line-height: 1.35; }
+.quality button small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.quality button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.quality button[aria-pressed="true"] small { color: var(--surface); }
+.quality button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sub { margin: 0; font-size: 12px; color: var(--muted); }
+.hint { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--muted); background: var(--surface); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.side { display: grid; gap: 16px; min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.box h2 { margin: 0; font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+.views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.views button {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 10px 6px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.views button:hover { border-color: var(--accent); }
+.views button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.views button:focus-visible, .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toggle { font: inherit; font-size: 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+dt { color: var(--muted); font-size: 13px; }
+dd { margin: 0; text-align: right; font-family: var(--font-num); font-size: 13px; font-variant-numeric: tabular-nums; }
+.orig { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; }
+.orig img { border-radius: 8px; display: block; }
+.orig p { margin: 0; font-size: 13px; color: var(--muted); }
+.compare { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+.compare h2 { margin: 0; font-size: 18px; font-weight: 900; }
+.compare p { margin: 0; color: var(--muted); max-width: 70ch; }
+.compare .scroll { overflow-x: auto; min-width: 0; }
+.wrap > *, .compare > * { min-width: 0; }
+.compare img { display: block; width: 100%; min-width: 560px; border-radius: 10px; }
+.cap { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { model-viewer { --progress-bar-height: 0; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <h1>椿 フィギュア版（受け取ったモデルの形＋v84の中身）</h1>
+    <p class="lead">形は受け取ったモデル、顔の絵・飴を持つ手・スケート靴は元絵準拠版（v84）から。元絵と作者の背面ラフに合わせて、元絵にない凹凸を消し、色漏れを直しました。台座は参考画像の作り（第2案）をのせています。ドラッグで回転、ピンチやホイールで拡大できます。スマホ・タブレットでは軽い模型から開きます。</p>
+  </header>
+
+  <div class="main">
+    <div class="stage">
+      <model-viewer id="mv" alt="造形図から立体化し、元絵の配色をのせた椿の3Dモデル" loading="eager" camera-controls touch-action="pan-y"
+        camera-orbit="20deg 82deg auto" field-of-view="26deg" shadow-intensity="0.9" exposure="0.8" tone-mapping="commerce"
+        environment-image="neutral" interaction-prompt="none" min-camera-orbit="auto auto 0.05m"></model-viewer>
+      <p class="status" id="status" role="status"><span>3Dモデルを読み込んでいます…</span></p>
+      <span class="hint">ドラッグで回転・2本指で拡大</span>
+    </div>
+
+    <aside class="side">
+      <section class="box">
+        <h2>見る角度</h2>
+        <div class="views" role="group" aria-label="見る角度">
+          <button type="button" id="v-front" data-orbit="0deg 88deg auto" data-target="auto auto auto" aria-pressed="false">正面</button>
+          <button type="button" id="v-side" data-orbit="-90deg 88deg auto" data-target="auto auto auto" aria-pressed="false">横</button>
+          <button type="button" id="v-back" data-orbit="180deg 88deg auto" data-target="auto auto auto" aria-pressed="false">背面</button>
+          <button type="button" id="v-34" data-orbit="20deg 82deg auto" data-target="auto auto auto" aria-pressed="true">斜め</button>
+          <button type="button" id="v-face" data-orbit="0deg 88deg 0.12m" data-target="-0.002m 0.14m 0m" aria-pressed="false">顔</button>
+          <button type="button" id="v-top" data-orbit="0deg 32deg auto" data-target="auto auto auto" aria-pressed="false">見下ろし</button>
+        </div>
+        <label class="toggle" for="spin"><input type="checkbox" id="spin"> ゆっくり回す</label>
+        <label class="toggle" for="showBase"><input type="checkbox" id="showBase" checked> 台座を表示</label>
+      </section>
+
+      <section class="box">
+        <h2>画質</h2>
+        <div class="quality" role="group" aria-label="画質">
+          <button type="button" id="q-light" data-q="light" aria-pressed="false">軽い<small>スマホ向け・約 8MB</small></button>
+          <button type="button" id="q-full" data-q="full" aria-pressed="false">高画質<small>パソコン向け・約 19MB</small></button>
+        </div>
+        <p class="sub" id="qnote">スマホ・タブレットでは軽い方から開きます。</p>
+      </section>
+
+      <section class="box">
+        <h2>サイズ</h2>
+        <dl>
+          <dt>全高（フィギュア）</dt><dd>151.7 mm</dd>
+          <dt>全高（台座込み）</dt><dd>161.7 mm</dd>
+          <dt>横幅（フィギュア）</dt><dd>82.8 mm</dd>
+          <dt>奥行き（フィギュア）</dt><dd>37.6 mm</dd>
+          <dt>台座（第2案）</dt><dd>直径 92〜96 × 厚さ 11.6 mm</dd>
+        </dl>
+      </section>
+
+      <section class="box">
+        <h2>今回変えたところ（v17：踵の横から見た形）</h2>
+        <ul class="notes">
+          <li><span class="tag">踵</span>いただいたスケッチのとおり、横から見て踵が後ろへ丸く張り出す形にした。前は脚の後ろの線がそのまま靴の後ろへまっすぐ斜めにつながっていた。踵の下の方を後ろへ最大 3mm 押し出し（いちばん出る所は高さ約 13mm）、履き口のところで脚との間に段が出るようにした。真後ろがいちばん大きく、真横は動かしていない。上から見た U 字の丸みはそのまま</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v16：台座の第2案・太もものでこぼこ・袖）</h2>
+        <ul class="notes">
+          <li><span class="tag">台座</span>参考画像の作りに作り替えた。上の面は赤とクリームの市松（四角は 9mm、クリームの四角は 0.2mm 低くして塗り分けの目安に）、外周に 0.6mm 高い赤い縁。側面は赤にクリームの帯（0.3mm の浅い溝）、下に一回り広い段。上の段の直径 92mm・下の段 96mm・厚さ 11.6mm。車輪のくぼみ（深さ 1mm）と真ちゅう線のピン穴（台座に深さ 6mm）は第1案と同じ</li>
+          <li><span class="tag">飾り</span>後ろ左に棒付きの大きな星（クリームに赤いふち）と紫の星、後ろ右に紫の雲の板（クリームとオレンジの星付き）と渦巻きの棒付き飴（赤いリボン付き）、前の左右にキャンディの玉、前左に包みのキャンディ。どれもふっくらした形。フィギュアからはいちばん近い所でも 6mm 以上離した。印刷では飾りは台座と別の部品（塗ってから貼る）</li>
+          <li><span class="tag">太もも</span>正面から見て右の太ももの、フリルのすぐ下に横に並んでいたでこぼこ・段々（前に作り直した面の上の端の継ぎ目）と、くぼみを埋めて盛り上がった台の縁、正面から見て左の太ももの正面の小さなこぶ（0.6mm）と横の段を、なめらかな面にした。脚の芯から測った面の高さを広くならした面へ、太ももの面の頂点を 1 つずつ寄せている（最大 0.6mm）。フリル・ガーターは動かしていない</li>
+          <li><span class="tag">袖</span>飴を持つ腕の袖の口の外側に、白いぎざぎざが見えていた（色落ちのように見えた）。前回二の腕を太くしたとき、腕の外側で袖の表面が腕の芯から 2.5〜2.9mm しかなく、二の腕（半径 2.8mm）が袖の外へはみ出していた。二の腕の向きを体の側へ約 5°（袖の口の所で約 1mm）寄せて、太さはそのままで袖の中に収めた。袖の口の外側の布の厚さは 1.6mm 以上ある</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v15：踵・二の腕・太もも・左右の長さ・台座・スマホ）</h2>
+        <ul class="notes">
+          <li><span class="tag">踵</span>後ろから見ると平らな面だった（上から見るとコの字で、角だけ小さく丸い）。上から見て U 字になるように丸めた。真後ろの位置と真横の幅はそのままで、その間の角を最大 0.8mm 内側へ寄せている。高さごとに実際の断面を測って丸めたので、縦の溝や段は出ていない。靴の底（底板に接する所）から履き口のふちまで同じように丸め、底板と車輪は変えていない</li>
+          <li><span class="tag">二の腕</span>飴を持つ腕の二の腕を、肘（半径 2.25mm）から付け根へ 8mm で半径 2.8mm まで太くし、その先は同じ太さにした（前回は付け根でも 2.45mm で、肘とほとんど同じ太さだった）</li>
+          <li><span class="tag">太もも</span>左の太ももの前（正面から見て右）、フリルの下で作り直した面の下の端に段（高さ約 79.6mm）があり、出っぱりに見えていた。作り直す範囲を 3mm 下へ広げ、下の端をなめらかにつないだ。太ももを外へ押し出す範囲がスカートの裾の裏まで届いて裾が欠けて見えていたのも、押し出す高さを裾より下に止めて直した</li>
+          <li><span class="tag">左右の長さ</span>靴下の上端の高さ（脚のまわり 36 方向で測った値の中央値）：右 65.4mm・左 65.4mm。腕カバーの長さ（腕の向きに測った長さ）：飴を持つ腕 16.9mm・反対の腕 16.3mm。飴を持つ腕の腕カバーを肘側で 1.7mm 短くしてそろえた（0.6mm の差は、手首側の端の形の違いによる測り方の差が大きい）</li>
+          <li><span class="tag">台座</span>（第1案。今回の第2案に置き換えた）元絵の背景の紫で、上の面に元絵の背景の白い線の絵（飴・花・三角・水玉）を浅く彫り、ふちに白い輪。車輪は深さ 1mm のくぼみにはまる。左右の靴の底板の真ん中に、直径 2.2mm の真ちゅう線を通す穴（台座に深さ 4mm・靴の底から高さ 14mm まで）。上の「台座を表示」で消せる</li>
+          <li><span class="tag">スマホ</span>スマホでも 3D が出るようにした。スマホ・タブレットでは面を減らした軽い模型（約 8MB）から開き、「画質」で高画質（約 19MB）に切り替えられる。高画質のデータは必要になってから読み込み、少しずつ元に戻すので、一度に使うメモリが前より少ない。比較画像も、画面に近づいてから読み込む</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v14：肘の骨・首の後ろ）</h2>
+        <ul class="notes">
+          <li><span class="tag">肘の骨</span>飴を持つ腕の肘に、肘の骨の出っぱり（肘頭）を足した。曲げた肘では二の腕の線の延長の、肘の外側の先にくるので、そこを 0.45mm ほど少しとがらせた（肘の丸みからなめらかにふくらむ形）。下のスカートとは 1.4mm 以上離れている</li>
+          <li><span class="tag">首の後ろ</span>後ろ髪を短くしたとき、首と襟にくっついていたために上がらずに残った細い毛束が、色だけ肌にした形のまま、首から浮いて襟まで垂れていた（後ろから見て首の左）。首の面より外に浮いた細い筒だけを切り取った（首と襟は削っていない）</li>
+          <li><span class="tag">右の手</span>正面から見て右の手を拡大して各方向から確かめた。手の肌の面に服の色は出ていなかった（手首の黒は腕カバーの端）</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>v13 で変えたところ（腕カバーの肘・スカートの中）</h2>
+        <ul class="notes">
+          <li><span class="tag">腕カバーの肘</span>飴を持つ腕（正面から見て左）の腕カバーは、受け取った形では肘の先まで丸く包んでいて、前回はその先だけを肌色に塗ったので、肘が腕カバーを突き抜けたように見えた。元絵どおり、腕カバーを肘の手前で切り（肘側を約 3.5mm 短く）、端を黒いふちにした。肘と二の腕は素肌の形（太さ 4.4〜4.9mm）で足し、二の腕は袖の口の中までつないだ。二の腕と腕カバーの間は 0.9mm 空けている</li>
+          <li><span class="tag">右の後ろのひも</span>下から見ると、ひもの上の端と見せパンの口の間に肌が 2〜3mm 見えていた（ポーズのあとで左右の見せパンの口の高さをそろえるとき、右の後ろは口が上がるため）。ひもを 2mm 長くして（上の端 87.4 → 89.4mm）見せパンの中まで入れた。中に入った所は見せパンの黒</li>
+          <li><span class="tag">左の前のひも</span>フリルの裾が垂れている所で、太ももの面が 1〜2mm 急に下がるくびれ・縦のすじ・小さな破片があり、ひもがくびれをまたいで浮いて見えた。その範囲（脚の前から外側、高さ 79.6〜86.8mm）の太ももの面を、脚の軸から測ってならした面に作り直した（太ももの面だけで、スカートとフリルは削っていない）</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>v12 で変えたところ（脚の長さと微調整）</h2>
+        <ul class="notes">
+          <li><span class="tag">脚の長さ</span>元絵（頭のてっぺん 111・裾 806・靴下の上端 870・床 1438 px）を、頭のてっぺんから裾までの長さで模型に合わせると、裾から床 72.2mm・靴下の上端から床 64.9mm。模型は 76.6mm・73.4mm で、すねが約 1 割長く、裾と靴下の間に見える太ももが元絵の半分ほどだった。脚を靴の上から裾の下まで同じ割合で 8.9mm 縮め（約 0.83 倍。関節や縞の幅が場所でゆがまない）、靴下の上端を 4.3mm、ガーターの留め具を 4.7mm 下げた（留め具が靴下の上端にかかる位置）。太ももの継ぎ目もいっしょに下げている。全高は 156.1 → 151.7mm</li>
+          <li><span class="tag">うなじ</span>首の面に髪の色が塗られて生えぎわがぎざぎざだったのを、首の面は肌、離れて垂れている毛束だけ髪にした</li>
+          <li><span class="tag">眉の端</span>正面から見て左の眉の端の横に、髪の房の名残りの細い尾根（約 0.3mm）が肌の色のまま残ってボコっと見えていたのを、まわりの顔の面にならした</li>
+          <li><span class="tag">横まつ毛</span>正面から見て左の目尻の外の横まつ毛が、髪の房の上で途中まで欠けていたのを、最後まで描いた</li>
+          <li><span class="tag">口</span>口の絵の中に唇のふくらみが凸に見えていたのを、口の立体の深さを 3 割にして浅くした</li>
+          <li><span class="tag">あごの下</span>下から見ると、あごの下に茶色のかけらと材質の境目のすじが出ていたのを、あごの下をまとめて顔の材質（肌）にした</li>
+          <li><span class="tag">髪の傷線</span>毛束を斜めに横切っていた溝（傷のように見えた）を彫らないようにした。毛束に沿った細い縦の溝は残している。途中で切れる溝は端を細く浅くして消した</li>
+          <li><span class="tag">蝶ネクタイ</span>垂れの横・裏、髪の房の後ろの塗り残し（水色・白）を、結び目から面のつながりでたどって塗った</li>
+          <li><span class="tag">肘</span>飴を持つ腕の腕カバーの付け根が、肘のふくらみの途中で水平に切れ、赤・水色の色漏れもあったのを、前腕に直角な輪にそろえた。肘の先だけ素肌が少し見え、その上は腕カバーの黒いふち</li>
+          <li><span class="tag">太もも</span>左の太ももの前が付け根へ向かって急に細くなり、フリルの当たる所に横すじ・へこみがあったのを、上へ行くほど細くならないように整えた（外向きに最大 1mm。スカートの裏からは 0.6mm 以上離す）。フリルが太ももにくっついている所のしわもならした</li>
+          <li><span class="tag">スカートの裏</span>お尻のそばのスカートの裏のひだに出ていた見せパンの黒を、スカートの裏の色にした</li>
+          <li><span class="tag">ガーター</span>厚みを 0.6mm → 0.35mm に薄くした。股の内側・フリルの下に出ていたひもの色の点もなくした</li>
+          <li><span class="tag">靴下の上端</span>上端に出ていた細いオレンジの線をなくし、いちばん上の縞を黒にそろえた。脚を縮めて上端を下げたら、右脚の前の上端に折れた板のようなギザギザが出たので、上端の帯を脚のまわりの一続きの筒として作り直し、ガーターも脚の面を削らずに上から足すだけにした</li>
+          <li><span class="tag">太ももの点</span>右の太ももの前に小さなくぼみのような陰が出ていたのは、形ではなくビューア用に面を減らしたときに残った細長い三角形のせいで、1 か所だけ陰の向きが 28° ずれていた。陰の向きを三角形の面積の重みで求めるようにして消した（形は変えていない）</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>v11 で変えたところ</h2>
+        <ul class="notes">
+          <li><span class="tag">骨格</span>脚を曲げるのは股関節・膝・足首だけにした。前回は右のすねをねじり、太ももの途中（スカートの裾の高さ）で曲げ、脚の長さも約 2mm 伸び縮みさせていた。今回は太もも・すね・足はそれぞれ形を変えずに動く</li>
+          <li><span class="tag">膝</span>受け取ったモデルの膝は、正面から見て横に「く」の字（右 9°・左 4°）、右膝は横から見て約 11° 後ろへ反っていた。すねを太ももと立体で一直線に戻した（反ったままだと、脚を外へ回したとき斜め前から「く」の字に見えた）</li>
+          <li><span class="tag">右脚の向き</span>つま先を外へ向ける回し（合計 75°）を、股関節 40°・膝 15°・足首 20° に分けた。伸ばした膝はほとんどひねれないので膝は小さく、股関節だけで回すと付け根が大きくねじれるので分けている</li>
+          <li><span class="tag">立たせ方</span>右脚を外へ開くと右足が床から浮くので、右の股関節を 4.4mm 下げた（片脚を横へ開いて立つときの骨盤の傾き）。下げる動きは見せパンの中・スカートの奥でつなぎ、見える太ももは形を変えずに下がる。スカートの裾も骨盤と一緒に右側が少し下がる（右の太ももの所で同じだけ、前後の真ん中で半分、左の太ももの所で 0）。重心の真下は床に着く範囲の内側（ふちまで 7.6mm）</li>
+          <li><span class="tag">脚の傾き</span>正面から見た靴下の中心線：元絵 右 16°・左 2°、今回 右 16°・左 1°</li>
+          <li><span class="tag">付け根の間</span>付け根のすき間は元絵と同じくらいか少し広い（正面の画面で、裾から 3〜8mm 下：元絵 5.3〜6.8mm、今回 6.1〜8.7mm。スカートの前の真ん中が約 2mm 下がった分も含む）。前回は付け根から下へ向かって広がりすぎていた（裾から 20mm 下：元絵 10.3mm、前回 16.0mm、今回 15.6mm）</li>
+          <li><span class="tag">ガーター</span>後ろのひもを、脚をはさんで前のひもの真反対へ移した（ポーズのあとで、右は前 34°・後ろ 214°、左は前 36°・後ろ 216°）</li>
+          <li><span class="tag">太もも</span>拡大すると見えた、小さなひし形のへこみ・横の段・縦のすじ（面を作り直した継ぎ目）を消した。太ももを筒とみて半径をならしたので、太ももの形の流れは変わらない</li>
+          <li><span class="tag">色</span>見せパンの脚の口は、ポーズのあとで左右同じ高さ（付け根の内側に黒がのぞかない）。背中のサスペンダーの側面に並んでいた水色の短い線を消した</li>
+                  <li><span class="tag">太ももの横線</span>正面から見て右の脚（キャラの左脚）の太ももの外側、スカートの裾のすぐ下に出ていた横線を直した。原因は 2 つ：①太ももの面を作り直した継ぎ目（細い段と折り重なった三角形）が裾のすぐ下にあった → 継ぎ目を靴下のいちばん上の黒い縞の中へ移した。②フリルの下の端が太ももにくっついていて、脚を回すと間の面が膜のように伸びた → 太ももに乗っているフリルは脚と一緒に動くようにした</li>
+          <li><span class="tag">フリルの色漏れ</span>フリルと太ももがくっついている所で、太ももに出ていた水色・裾の下の面に出ていた肌色を、形（太ももの面か、その外か）で塗り分け直し、残った小さな点を片づけた</li>
+          <li><span class="tag">黒パンの長さ</span>キャラの右脚の内側だけ、黒パンの脚の口が約 2mm 長く下がっていた。左右の短い方にそろえた（ポーズのあとの高さで比べて、長い所だけ短くしている）</li>
+          <li><span class="tag">鼻</span>立体の鼻は口のすぐ上にあり、鼻の絵より下にずれていた。絵は前々回の位置のまま、立体の鼻（鼻すじと鼻先のふくらみ）を顔の中心線に沿って約 0.6mm 上げて絵に重ねた。さらに、鼻の絵は元絵では鼻の影なので、立体の陰と重なると濃く見えた。影の絵を約 7 割の濃さに、移した鼻の高さを 0.8 倍（約 0.55mm）にした</li>
+          <li><span class="tag">背中のひも</span>作者の背面ラフのとおり、2 本のひもを腰の帯の上の留め布までのばした。前は帯の少し上で丸く終わり、その下にシャツの裾のふくらみ（水色）が見えていた。ひもの幅のまま裾のふくらみの上を通し、帯の上で留め布へなめらかに下ろしている（腰が細くなる所では、外側のふちを体に沿わせた）</li>
+          <li><span class="tag">脚のひも</span>左脚の後ろのひもが、下から見ると太ももの途中で斜めに途切れ、黒パンとの間に肌が見えていた。ひもの形は黒パンの中まであったが、色を塗る範囲が「脚の中心から 9mm 以内」に限られていて、太ももの上の方で外れていた。範囲を 11.5mm に広げ、4 本ともスカートの中までつなげた</li>
+          <li><span class="tag">スカートのふち</span>水色のふちの布の上端を、ふちの布を縫い付けた付け根の山（一周つながった線）にそろえた。これまでは「いちばん低い所から 2.2〜3.6mm」で決めていたので、スカートが持ち上がっているキャラの右側（正面から見て左）ではふちの布の巻いた所まで赤になり、2° ごとの表の段差で境目が階段状になっていた。左手と腕カバーがスカートに当たる所は、両側の線をなめらかにつないでいる</li>
+          <li><span class="tag">髪</span>顔の右（キャラの左）のあごの下で、細い房の上の端が宙に浮いて終わっていて、正面から見るとあごの所で切れて始まっているように見えた。上の端から、となりの長い房へ合流する短い毛束（太さ約 0.64mm）を足し、長い房から枝分かれした房にした</li>
+          <li><span class="tag">腕カバーの口</span>飴を持つ側の腕カバーは、上から見ると口の中が白（肌とシャツ）だった。口の内側を黒にして、黒い布が内側へ折り返されているように見せた。境目は丸い輪にそろえた</li>
+          <li><span class="tag">サスペンダーの色漏れ</span>服を拡大して見て回った。前のひもの肩に近い所で、ひもの片側が水色になり、外に赤い四角がはみ出していたのを直した。ひもの側面（厚みの部分）も赤にそろえた</li>
+</ul>
+      </section>
+
+      <section class="box">
+        <h2>v10 で変えたところ</h2>
+        <ul class="notes">
+          <li><span class="tag">v10</span>元絵どおり右脚を外へ開き、左脚をほぼ真下にし、右のスケートを外向きにした（今回、骨格に沿った動かし方に作り直した）</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="compare">
+    <h2>元絵・v84・前回との比較</h2>
+    <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_figure_fix10.jpg" alt="踵の横から見た形の前回と今回" width="1792" height="1336"></div>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_figure_fix9.jpg" alt="太もものでこぼこと飴を持つ腕の袖の前回と今回" width="1912" height="1638"></div>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_base2.jpg" alt="台座の第2案（参考画像と今回）" width="1414" height="1004"></div>
+  </section>
+
+  <section class="box">
+    <h2>まだ直していない所</h2>
+    <ul class="notes">
+      <li><span class="tag">フリルの縁</span>太ももの横線ははっきりした線ではなくなったが、強く拡大すると、フリルの下の端が太ももにくっついている所に、うすいへこみが少し残る（受け取ったモデルでフリルが太ももに溶け込んでいるため）。消し切るにはフリルを太ももから切り離す必要があり、印刷のパーツ分けと一緒に行うのがよい</li>
+      <li><span class="tag">背中の左のひも</span>下の方は、ひもの形そのものが少し幅の広い四角になっている（色のはみ出しではない）。気になる場合は、ひもの幅をそろえる形の修正ができる</li>
+      <li><span class="tag">下から見た所</span>真下から見上げると、右の太ももの近くで、スカートの裏の赤が水色の帯より下に少し見える所がある（右の股関節を下げたポーズで、太ももに触れているスカートの内側が引っぱられているため）。ふつうの角度からは見えない。気になる場合は、帯の高さより下のスカートの裏を水色にそろえる直し方ができる</li>
+      <li><span class="tag">右の太もも</span>横から見ると、フリルの奥にスカートの裏（赤）が少し見える（太ももを下げた分）</li>
+      <li><span class="tag">そのまま</span>スカートの裾の水色の帯・目尻のまつ毛・前のポケットのステッチ・髪の毛先は、確認のとおり今のままにしている</li>
+      <li><span class="tag">口の高さ</span>元絵の比率よりまだ約0.5mm下（目から口までが元絵より約1割長い）。元絵どおりにするなら、鼻・口・あごの形をまとめて作り直す必要がある</li>
+      <li><span class="tag">細かい所</span>耳のつけ根のまわりに、肌と髪の色の境目がぎざぎざの所が少し残る</li>
+      <li><span class="tag">肘</span>強く拡大すると、足した二の腕にごく細いすじが少し見える所がある（色の塗り方の細かさの限界）</li>
+      <li><span class="tag">首の後ろ</span>切り取った毛束の付け根が、襟の上の縁に小さな丸い出っぱり（約 0.5mm）として残る。すぐ裏が襟なので、襟を削らずに取り切れなかった。上に残った毛束の先は少し平らに切れている</li>
+      <li><span class="tag">印刷向け</span>左右の太ももの前・外側・後ろで、スカートの裾の裏が太ももにごく近い所がある（光造形では樹脂が詰まるおそれ）。パーツ分けのときに、裾を少し離すか、くっつけるかを決めたい</li>
+      <li><span class="tag">印刷向け</span>厚み 0.5mm 未満の所が全体の約 0.34%（前回 0.30%）。増えたのは、飴を持つ腕の袖の口の縁（腕カバーを短くして、これまで腕カバーとくっついていた縁が単独になった。2 か所で合わせて 7mm² ほど、いちばん薄い所 0.02mm）と、腕カバーの内側のすき間の壁。左の太ももの前のスカートの裏の近い所（各 1mm² ほど）も残る。パーツ分けのときに、袖の縁を厚くするなどまとめて直したい</li>
+      <li><span class="tag">スカートの中</span>真下からスカートの中を見上げると、左の太ももの前（フリルの下）に、灰色の小さな破片のような陰が少し残る（前回より減った）。ふつうの角度からは見えない</li>
+      <li><span class="tag">台座</span>第2案。飾りの大きさ・数・位置、市松の四角の大きさ、色の濃さは、見てもらってから合わせたい。紫の雲の板の形は参考画像より丸い（波の形は簡単にしている）</li>
+      <li><span class="tag">印刷用</span>パーツ分けはまだ</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+  const mv = document.getElementById('mv');
+  const statusEl = document.getElementById('status');
+  const say = (t) => { statusEl.hidden = !t; if (t) statusEl.firstElementChild.textContent = t; };
+  const qButtons = document.querySelectorAll('.quality button');
+  const small = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 820 || (navigator.deviceMemory || 8) <= 4;
+  let current = null, loading = false;
+
+  function webglOk() {
+    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  }
+  function _unusedLoadScript(src) {
+    return new Promise((res, rej) => {
+      const el = document.createElement('script'); el.src = src; el.async = true;
+      el.onload = () => res(); el.onerror = () => rej(new Error(src)); document.body.appendChild(el);
+    });
+  }
+  async function modelUrl(q) { return q === 'full' ? 'tsubaki_full.glb' : 'tsubaki_light.glb'; }
+  async function show(q) {
+    if (loading || q === current) return;
+    loading = true;
+    qButtons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.q === q)));
+    // 縦 1 列の画面では、切り替えのボタンを押すと 3D の表示が画面の外にある。表示の所まで戻す
+    if (current) {
+      const r = document.querySelector('.stage').getBoundingClientRect();
+      if (r.bottom < 80 || r.top > innerHeight - 80) {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelector('.stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+    try {
+      say(q === 'full' ? '高画質のデータを読み込んでいます…' : '3Dモデルを読み込んでいます…');
+      mv.src = await modelUrl(q);
+      current = q;
+    } catch (e) {
+      say('高画質のデータを読み込めませんでした。軽い方で表示します。');
+      if (q === 'full' && current !== 'light') { loading = false; return show('light'); }
+    }
+    loading = false;
+  }
+  mv.addEventListener('progress', (e) => {
+    const p = e.detail.totalProgress;
+    if (p < 1) say('3Dモデルを準備しています… ' + Math.round(p * 100) + '%');
+  });
+  mv.addEventListener('load', () => { say(''); applyBase(); });
+  mv.addEventListener('error', () => {
+    if (current === 'light' || !current) say('3Dモデルを表示できませんでした。ページを再読み込みしてください。');
+  });
+
+  // 台座の表示・非表示。台座の形（node 名 base）ごと隠し、床の影も描き直す（色を透明にするだけだと影が残った）。
+  // model-viewer の内部の場面を使うので、使えないときは台座の材質を透明にする方法に切り替える
+  const baseBox = document.getElementById('showBase');
+  function applyBase() {
+    if (!mv.model) return;
+    const on = baseBox.checked;
+    const sym = Object.getOwnPropertySymbols(mv).find((k) => k.description === 'scene');
+    const scene = sym && mv[sym];
+    let done = false;
+    if (scene && scene.traverse) {
+      scene.traverse((o) => { if (o.name === 'base') { o.visible = on; done = true; } });
+      if (done) { if (scene.updateShadow) scene.updateShadow(); if (scene.queueRender) scene.queueRender(); }
+    }
+    if (!done) {
+      for (const m of mv.model.materials) {
+        if (!m.name || !m.name.startsWith('base_')) continue;
+        const c = m.pbrMetallicRoughness.baseColorFactor;
+        m.setAlphaMode(on ? 'OPAQUE' : 'MASK');
+        m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], on ? 1 : 0]);
+      }
+    }
+  }
+  baseBox.addEventListener('change', applyBase);
+
+  qButtons.forEach((b) => b.addEventListener('click', () => show(b.dataset.q)));
+  if (!webglOk()) {
+    say('この端末・ブラウザでは 3D 表示（WebGL）が使えません。別のブラウザでお試しください。');
+  } else {
+    show(small ? 'light' : 'full');
+  }
+
+  const buttons = document.querySelectorAll('.views button');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    mv.cameraOrbit = b.dataset.orbit;
+    mv.cameraTarget = b.dataset.target;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.getElementById('spin').addEventListener('change', (e) => {
+    if (e.target.checked) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('rotation-per-second', '18deg'); }
+    else { mv.removeAttribute('auto-rotate'); }
+  });
+</script>
+
+</body>
+</html>
