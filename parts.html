@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>椿 分割版</title>
+<meta name="description" content="椿のフィギュアを、色を塗りやすいように 9 個の部品に分けた印刷用の分割版。組み立ての順番と差し込む向きを 3D で見られます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* スマホを先に：縦 1 列。広い画面では左に 3D、右に操作と部品の一覧 */
+:root {
+  --bg: #f3f1f6;
+  --surface: #ffffff;
+  --stage: #e7e3ee;
+  --fg: #221d2a;
+  --muted: #6b6476;
+  --line: #d9d3e2;
+  --accent: #6d00bb;        /* 元イラストの背景の紫 */
+  --accent-soft: #efe4f8;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17141c; --surface: #211d28; --stage: #2a2433; --fg: #f1edf6; --muted: #a79fb3;
+    --line: #3a3346; --accent: #c48bff; --accent-soft: #33244a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17141c; --surface: #211d28; --stage: #2a2433; --fg: #f1edf6; --muted: #a79fb3;
+  --line: #3a3346; --accent: #c48bff; --accent-soft: #33244a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+header { display: grid; gap: 2px; }
+h1 { margin: 0; font-size: clamp(22px, 6vw, 32px); font-weight: 900; letter-spacing: .02em; line-height: 1.35; }
+.lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
+.main { display: grid; gap: 14px; }
+@media (min-width: 900px) { .main { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .side { position: sticky; top: 12px; } }
+.stage { background: var(--stage); border-radius: 16px; overflow: hidden; position: relative; }
+model-viewer { display: block; width: 100%; height: min(62svh, 720px); min-height: 340px; --poster-color: transparent; background: var(--stage); }
+.status { position: absolute; inset: 0 0 auto 0; height: min(62svh, 720px); min-height: 340px; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
+.status[hidden] { display: none; }
+.status span { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; max-width: 30ch; }
+.caption { margin: 0; font-size: 14px; color: var(--fg); background: var(--surface); border-top: 1px solid var(--line); padding: 10px 14px; min-height: 3.6em; }
+.caption b { color: var(--accent); }
+.caption[hidden] { display: none; }
+.hint { position: absolute; left: 12px; top: 10px; font-size: 12px; color: var(--muted); background: var(--surface); padding: 3px 10px; border-radius: 999px; pointer-events: none; }
+.side { display: grid; gap: 14px; min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.box h2 { margin: 0; font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+button { font: inherit; color: inherit; }
+.seg button, .steps button, .nav button, .plist button {
+  font-size: 14px; font-weight: 700; min-height: 44px; padding: 8px 6px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); touch-action: manipulation;
+}
+.seg button[aria-pressed="true"], .steps button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+.panel[hidden] { display: none; }
+.panel { display: grid; gap: 10px; }
+.steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.steps button { padding: 6px 0; font-family: var(--font-num); font-size: 15px; }
+.nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.stepText { margin: 0; font-size: 14px; min-height: 3.4em; }
+.stepText b { color: var(--accent); }
+.range { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+input[type="range"] { width: 100%; accent-color: var(--accent); height: 32px; }
+.sub { margin: 0; font-size: 12px; color: var(--muted); }
+.plist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.plist button { width: 100%; display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; align-items: center; text-align: left; font-weight: 400; padding: 8px 10px; }
+.plist button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.plist .no { font-family: var(--font-num); color: var(--accent); font-weight: 700; text-align: center; }
+.plist .nm { font-weight: 700; font-size: 14px; line-height: 1.4; }
+.plist .nm small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.plist .sz { font-family: var(--font-num); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.links a { color: var(--accent); }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>椿 フィギュア 分割版</h1>
+    <p class="lead">色を塗りやすいように、印刷用の形を 9 個の部品に分けた版です。組み立ての順番どおりに 1 つずつ差し込めます。ドラッグで回転、2 本指で拡大できます。</p>
+  </header>
+
+  <div class="main">
+    <div class="stage">
+      <model-viewer id="mv" alt="椿のフィギュアを 9 個の部品に分けた 3D モデル" loading="eager" camera-controls touch-action="pan-y"
+        camera-orbit="20deg 80deg auto" field-of-view="30deg" shadow-intensity="0.8" exposure="0.85" tone-mapping="commerce"
+        environment-image="neutral" interaction-prompt="none" min-camera-orbit="auto auto 0.03m" max-camera-orbit="auto auto 1.2m"></model-viewer>
+      <p class="status" id="status" role="status"><span>3D モデルを読み込んでいます…</span></p>
+      <span class="hint">ドラッグで回転・2 本指で拡大</span>
+      <p class="caption" id="caption" aria-live="polite">組んだ形です。「離して見る」「組み立て順」で部品の分かれ方を見られます。</p>
+    </div>
+
+    <aside class="side">
+      <section class="box">
+        <h2>見かた</h2>
+        <div class="seg" role="group" aria-label="見かた">
+          <button type="button" data-mode="whole" aria-pressed="true">組んだ形</button>
+          <button type="button" data-mode="explode" aria-pressed="false">離して見る</button>
+          <button type="button" data-mode="steps" aria-pressed="false">組み立て順</button>
+        </div>
+
+        <div class="panel" id="p-explode" hidden>
+          <div class="range"><span>組む</span><input type="range" id="amount" min="0" max="100" value="100" aria-label="部品を離す量"><span>離す</span></div>
+          <p class="sub">部品を、差し込む向きに沿って離します。</p>
+        </div>
+
+        <div class="panel" id="p-steps" hidden>
+          <div class="steps" role="group" aria-label="組み立ての手順">
+            <button type="button" data-step="0" aria-label="最初（スカートだけ）">0</button>
+            <button type="button" data-step="1" aria-label="手順 1">1</button>
+            <button type="button" data-step="2" aria-label="手順 2">2</button>
+            <button type="button" data-step="3" aria-label="手順 3">3</button>
+            <button type="button" data-step="4" aria-label="手順 4">4</button>
+            <button type="button" data-step="5" aria-label="手順 5">5</button>
+            <button type="button" data-step="6" aria-label="手順 6">6</button>
+          </div>
+          <p class="stepText" id="stepText" aria-live="polite"></p>
+          <div class="nav">
+            <button type="button" id="prev">前へ</button>
+            <button type="button" id="play">自動で見る</button>
+            <button type="button" id="next">次へ</button>
+          </div>
+        </div>
+        <p class="sub">灰色の所は切り口（接着する面）とダボです。色は完成品の塗りを目安として付けています。</p>
+      </section>
+
+      <section class="box">
+        <h2>部品（タップでその部品だけ）</h2>
+        <ul class="plist" id="plist"></ul>
+      </section>
+
+      <section class="box">
+        <h2>大きさ</h2>
+        <dl>
+          <dt>全高（フィギュア）</dt><dd>151.7 mm</dd>
+          <dt>部品の数</dt><dd>9 個</dd>
+          <dt>合わせ目のすき間</dt><dd>0.12 mm</dd>
+        </dl>
+        <div class="links"><a href="./">完成品のビューアへ</a></div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const mv = document.getElementById('mv');
+  const statusEl = document.getElementById('status');
+  const caption = document.getElementById('caption');
+  const say = (t) => { statusEl.hidden = !t; if (t) statusEl.firstElementChild.textContent = t; };
+
+  // 部品：名前・大きさ（mm）・塗る色・組み立ての手順（0 はほかの部品を差し込む基準）
+  const PARTS = [
+    { id: 'skirt', ja: 'スカート', sub: '腰・太もも・ガーター', size: '46×43×38', step: 0 },
+    { id: 'legR', ja: '脚（画面左）', sub: '靴下', size: '22×50×18', step: 1 },
+    { id: 'legL', ja: '脚（画面右）', sub: '靴下', size: '10×51×17', step: 1 },
+    { id: 'skateR', ja: 'スケート靴（画面左）', sub: '底に台座用のピン穴', size: '27×23×18', step: 2 },
+    { id: 'skateL', ja: 'スケート靴（画面右）', sub: '底に台座用のピン穴', size: '17×24×26', step: 2 },
+    { id: 'torso', ja: '胴', sub: 'シャツ・サスペンダー・蝶ネクタイ', size: '36×24×18', step: 3 },
+    { id: 'armL', ja: '下ろした腕', sub: '手・腕カバー', size: '21×36×13', step: 3 },
+    { id: 'head', ja: '頭', sub: '顔・髪', size: '30×42×29', step: 4 },
+    { id: 'armR', ja: '飴を持つ腕', sub: '手・飴・腕カバー', size: '25×34×16', step: 5 },
+  ];
+  // 部品の中心（m）：その部品だけを見るときのカメラの的
+  const CENTER = { head: [-0.0045, 0.1306, -0.0015], torso: [-0.002, 0.1141, 0.0003], skirt: [-0.0066, 0.0847, 0], armR: [-0.0221, 0.1142, 0.0028],
+    armL: [0.0177, 0.0906, -0.0038], legR: [-0.0226, 0.044, -0.0032], legL: [0.0019, 0.0447, 0.0007], skateR: [-0.0409, 0.0115, -0.0064], skateL: [0.0045, 0.0119, 0.0043] };
+  // 離したときの位置のずれ（m）。組み立ての手順の、外す向きに沿う（上半身はまとめてスカートから離し、そこから各部品）
+  const E = { torso: [0.0062, 0.0147, 0.0], armL: [0.0129, 0.005, 0.0023], head: [0.0135, 0.025, 0.0099], armR: [-0.0025, 0.0042, 0.0029],
+    legR: [-0.0042, -0.0112, -0.0013], legL: [0.0002, -0.0118, -0.002], skateR: [-0.0086, -0.0222, -0.0033], skateL: [0.0006, -0.0238, -0.0031], skirt: [0, 0, 0] };
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return mul(a, 1 / l); };
+  // 各部品の外す向き（単位）：親の部品から離れる向き
+  const PARENT = { legR: null, legL: null, skateR: 'legR', skateL: 'legL', torso: null, armL: 'torso', head: 'torso', armR: 'torso' };
+  const DIR = {};
+  for (const k in PARENT) DIR[k] = unit(PARENT[k] ? sub(E[k], E[PARENT[k]]) : E[k]);
+  const ZERO = [0, 0, 0];
+
+  const STEPS = [
+    '<b>基準</b>　スカート（腰・太もも）から始めます。',
+    '<b>手順 1</b>　脚 2 本を、スカートの中へ下から差し込みます。',
+    '<b>手順 2</b>　スケート靴を、それぞれの脚の下から差し込みます。',
+    '<b>手順 3</b>　上半身は別にまとめます。下ろした腕を、胴の袖へ下から差し込みます。',
+    '<b>手順 4</b>　頭を胴にのせます（正面から見て右・前の斜め上から、首のダボへ）。',
+    '<b>手順 5</b>　飴を持つ腕を、髪の下から袖へ差し込みます。頭より後に付けるのがこつです。',
+    '<b>手順 6</b>　頭と両腕を付けた上半身を、スカートの上にのせて完成です。',
+  ];
+  // 手順 k のときの、部品ごとの見え方と位置
+  function stateAt(k) {
+    const s = {};
+    s.skirt = { v: true, p: ZERO };
+    for (const id of ['legR', 'legL']) s[id] = { v: k >= 1, p: ZERO };
+    for (const id of ['skateR', 'skateL']) s[id] = { v: k >= 2, p: ZERO };
+    const up = k >= 6 ? ZERO : E.torso;
+    s.torso = { v: k >= 3, p: up }; s.armL = { v: k >= 3, p: up }; s.head = { v: k >= 4, p: up }; s.armR = { v: k >= 5, p: up };
+    return s;
+  }
+  // 手順 k で新しく出てくる部品の出発点（外す向きに少し離れた所から）
+  const NEWAT = { 1: ['legR', 'legL'], 2: ['skateR', 'skateL'], 3: ['torso', 'armL'], 4: ['head'], 5: ['armR'], 6: [] };
+  const TRAVEL = 0.02;
+
+  // ---- 3D の場面の部品（model-viewer の中の場面を使う） ----
+  let nodes = {}, sceneRef = null;
+  function grabNodes() {
+    nodes = {};
+    const sym = Object.getOwnPropertySymbols(mv).find((k) => k.description === 'scene');
+    sceneRef = sym && mv[sym];
+    if (!sceneRef || !sceneRef.traverse) return false;
+    sceneRef.traverse((o) => { if (E[o.name] && !(o.parent && E[o.parent.name]) && !nodes[o.name]) nodes[o.name] = o; });
+    return Object.keys(nodes).length === 9;
+  }
+  const cur = {};   // 部品ごとの今の位置
+  function render() { if (sceneRef) { if (sceneRef.updateShadow) sceneRef.updateShadow(); if (sceneRef.queueRender) sceneRef.queueRender(); } }
+  function setPos(id, p) { const o = nodes[id]; if (!o) return; o.position.set(p[0], p[1], p[2]); cur[id] = p; }
+  function setVis(id, v) { const o = nodes[id]; if (o) o.visible = v; }
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let animId = 0;
+  function animateTo(target, from, dur = 800) {
+    // target: { id: {v, p} }、from: { id: p }（なければ今の位置）
+    const id0 = ++animId; const t0 = performance.now();
+    const start = {};
+    for (const id in target) { start[id] = (from && from[id]) || cur[id] || ZERO; setVis(id, target[id].v); }
+    return new Promise((res) => {
+      function step(now) {
+        if (id0 !== animId) return res(false);
+        const k = still() ? 1 : Math.min(1, (now - t0) / dur);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        for (const id in target) setPos(id, add(start[id], mul(sub(target[id].p, start[id]), e)));
+        render();
+        if (k < 1) requestAnimationFrame(step); else res(true);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ---- 見かた ----
+  let mode = 'whole', stepNow = 6, isolated = null, playing = false;
+  const segBtns = document.querySelectorAll('.seg button');
+  const pExplode = document.getElementById('p-explode'), pSteps = document.getElementById('p-steps');
+  const amount = document.getElementById('amount');
+  const stepBtns = document.querySelectorAll('.steps button');
+  const stepText = document.getElementById('stepText');
+  const DEFAULT_ORBIT = '20deg 80deg auto';
+  function resetCamera(fov) { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = DEFAULT_ORBIT; mv.fieldOfView = fov || '30deg'; }
+  // 部品を離すと上下に長くなるので、的を全体の真ん中にして、決まった距離から見る（縦長の画面でも入るように）
+  function wideCamera(yMid, radius) {
+    const tall = mv.clientHeight > mv.clientWidth * 1.05;
+    mv.cameraTarget = '-0.008m ' + yMid + 'm 0m';
+    mv.cameraOrbit = '20deg 80deg ' + (radius * (tall ? 1.12 : 1)).toFixed(3) + 'm';
+    mv.fieldOfView = '34deg';
+  }
+  function allAt(fn) { const t = {}; for (const p of PARTS) t[p.id] = { v: true, p: fn(p.id) }; return t; }
+  function clearIsolate() {
+    if (!isolated) return;
+    isolated = null;
+    document.querySelectorAll('.plist button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  }
+  function setMode(m) {
+    stopPlay(); clearIsolate();
+    mode = m;
+    segBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    pExplode.hidden = m !== 'explode'; pSteps.hidden = m !== 'steps';
+    if (m === 'whole') { resetCamera('30deg'); caption.textContent = '組んだ形です。「離して見る」「組み立て順」で部品の分かれ方を見られます。'; animateTo(allAt(() => ZERO)); }
+    if (m === 'explode') { wideCamera(0.075, 0.44); caption.textContent = '部品を、差し込む向きに沿って離しています。下のつまみで離す量を変えられます。'; animateTo(allAt((id) => mul(E[id], 1.6 * amount.value / 100))); }
+    if (m === 'steps') { wideCamera(0.085, 0.40); goStep(0, true); }
+  }
+  segBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  amount.addEventListener('input', () => {
+    const v = 1.6 * amount.value / 100; animId++;
+    for (const p of PARTS) { setVis(p.id, true); setPos(p.id, mul(E[p.id], v)); }
+    render();
+  });
+
+  async function goStep(k, jump) {
+    stepNow = k;
+    stepBtns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.step === k)));
+    stepText.innerHTML = STEPS[k];
+    document.getElementById('prev').disabled = k <= 0; document.getElementById('next').disabled = k >= 6;
+    caption.innerHTML = STEPS[k];
+    const target = stateAt(k); const from = {};
+    if (!jump && NEWAT[k]) {
+      for (const id of NEWAT[k]) {
+        const base = target[id].p; const d = (id === 'torso' || id === 'armL') && k === 3 ? DIR[id] : DIR[id];
+        from[id] = add(base, mul(d, TRAVEL));
+        if (id === 'torso') from[id] = add(base, [0, 0.03, 0]);       // 胴は上から出てくる
+      }
+    }
+    if (jump) { for (const id in target) { setVis(id, target[id].v); setPos(id, target[id].p); } render(); return true; }
+    return animateTo(target, from, 900);
+  }
+  stepBtns.forEach((b) => b.addEventListener('click', () => { stopPlay(); goStep(+b.dataset.step, false); }));
+  document.getElementById('prev').addEventListener('click', () => { stopPlay(); if (stepNow > 0) goStep(stepNow - 1, true); });
+  document.getElementById('next').addEventListener('click', () => { stopPlay(); if (stepNow < 6) goStep(stepNow + 1, false); });
+  const playBtn = document.getElementById('play');
+  function stopPlay() { playing = false; playBtn.textContent = '自動で見る'; }
+  playBtn.addEventListener('click', async () => {
+    if (playing) { stopPlay(); return; }
+    playing = true; playBtn.textContent = '止める';
+    await goStep(0, true);
+    for (let k = 1; k <= 6 && playing; k++) {
+      await new Promise((r) => setTimeout(r, 700));
+      if (!playing) break;
+      await goStep(k, false);
+    }
+    stopPlay();
+  });
+
+  // ---- 部品の一覧（タップでその部品だけ） ----
+  const plist = document.getElementById('plist');
+  const STEPMARK = ['◎', '①', '②', '③', '④', '⑤', '⑥'];
+  for (const p of PARTS) {
+    const li = document.createElement('li');
+    li.innerHTML = '<button type="button" aria-pressed="false" data-id="' + p.id + '"><span class="no">' + STEPMARK[p.step] + '</span>' +
+      '<span class="nm">' + p.ja + '<small>' + p.sub + '</small></span><span class="sz">' + p.size + '</span></button>';
+    plist.appendChild(li);
+  }
+  plist.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    stopPlay();
+    const id = b.dataset.id;
+    if (isolated === id) { clearIsolate(); setMode(mode); return; }
+    isolated = id;
+    document.querySelectorAll('.plist button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    animId++;
+    for (const p of PARTS) { setVis(p.id, p.id === id); setPos(p.id, ZERO); }
+    render();
+    const c = CENTER[id]; const part = PARTS.find((q) => q.id === id);
+    const mm = Math.max(...part.size.split('×').map(Number));
+    mv.cameraTarget = c[0] + 'm ' + c[1] + 'm ' + c[2] + 'm';
+    mv.cameraOrbit = '25deg 78deg ' + (mm * 0.0032).toFixed(3) + 'm';
+    mv.fieldOfView = '30deg';
+    caption.textContent = part.ja + '（' + part.sub + '・' + part.size + ' mm）　もう一度タップすると全体に戻ります。';
+    // 縦 1 列の画面では、一覧を押すと 3D の表示が画面の外にある。表示の所まで戻す
+    const r = document.querySelector('.stage').getBoundingClientRect();
+    if (r.bottom < 80 || r.top > innerHeight - 80) document.querySelector('.stage').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // ---- 読み込み ----
+  function webglOk() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+  mv.addEventListener('progress', (e) => { const p = e.detail.totalProgress; if (p < 1) say('3D モデルを準備しています… ' + Math.round(p * 100) + '%'); });
+  mv.addEventListener('load', () => {
+    say('');
+    if (!grabNodes()) {
+      // 中の場面に触れないときは、組んだ形だけを見せる
+      document.querySelectorAll('.seg button[data-mode="explode"], .seg button[data-mode="steps"], .plist button').forEach((b) => (b.disabled = true));
+      caption.textContent = 'この端末では組んだ形だけを表示しています';
+      return;
+    }
+    for (const p of PARTS) cur[p.id] = ZERO;
+  });
+  mv.addEventListener('error', () => say('3D モデルを表示できませんでした。ページを再読み込みしてください。'));
+  if (!webglOk()) say('この端末・ブラウザでは 3D 表示（WebGL）が使えません。別のブラウザでお試しください。');
+  else mv.src = 'tsubaki_parts.glb';
+</script>
+</body>
+</html>
