@@ -130,7 +130,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
           <button type="button" data-mode="parts" aria-pressed="false">印刷用の部品</button>
         </div>
         <label class="toggle" for="explode"><input type="checkbox" id="explode" disabled> <span>部品を差し込む向きに離して見る</span></label>
-        <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けた 9 個です。灰色の所は切り口（接着面）と差込軸・受け穴で、塗らずに接着します。</p>
+        <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けたフィギュア 9 個と、台座 12 個（本体と飾り 11 個）です。灰色の所は切り口（接着面）と差込軸・受け穴で、塗らずに接着します。</p>
       </section>
 
       <section class="box">
@@ -151,13 +151,14 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
           <li>頭を胴にのせる（ほぼ真上から少し前寄りの向きで、頭の下の軸を胴の首の穴へ）</li>
           <li>飴を持つ腕を、髪の下から袖へ差し込む（正面から見て左の斜め下から）</li>
           <li>頭と両腕を付けた上半身を、スカートの上にのせる</li>
-          <li>台座のピン穴とスケート靴の底の穴に真鍮線（直径 2mm）を差して、台座に立てる</li>
+          <li>台座：飾り 11 個を、台座の上の受け穴へ差し込む（棒付きの星と渦巻き飴は棒を穴へ。受け穴は飾りごとに形が違い、合う所は 1 つだけ）</li>
+          <li>フィギュアを台座にのせる（8 個の車輪の下の穴を、台座の車輪のくぼみの凸に合わせて、真上から下ろす）</li>
         </ol>
-        <p class="sub">どの部品も、前の手順で付けた部品に引っかからない向きで差し込めることを確かめてあります。合わせ目の中の面は平らで、太い楕円の差込軸で位置が決まり、回りません。髪が肩や腕カバーに乗っている所は、髪は削らずに、髪の下に隠れるシャツと腕カバーの側を、こすれない分だけ削っています。</p>
+        <p class="sub">どの部品も、前の手順で付けた部品に引っかからない向きで差し込めることを確かめてあります。合わせ目の中の面は平らで、太い楕円の差込軸で位置が決まり、回りません。フィギュアは 8 個の車輪の穴に台座の凸が入って立ち、飾りは足が受け穴に入ります。髪が肩や腕カバーに乗っている所は、髪は削らずに、髪の下に隠れるシャツと腕カバーの側を、こすれない分だけ削っています。</p>
       </section>
 
       <section class="box">
-        <h2>印刷用の部品（9 個）</h2>
+        <h2>印刷用の部品（フィギュア 9 個・台座 12 個）</h2>
         <ul class="plist">
           <li><span>頭（顔・髪）</span><span>30×42×29 mm</span></li>
           <li><span>胴（シャツ・サスペンダー・蝶ネクタイ）</span><span>36×29×18 mm</span></li>
@@ -168,6 +169,8 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
           <li><span>脚・画面右（靴下）</span><span>10×55×17 mm</span></li>
           <li><span>スケート靴・画面左</span><span>27×23×18 mm</span></li>
           <li><span>スケート靴・画面右</span><span>17×24×26 mm</span></li>
+                  <li><span>台座本体（車輪の凸 8 本・飾りの受け穴）</span><span>96×96×12 mm</span></li>
+          <li><span>台座の飾り（星・雲の板・飴・玉・キャンディ）</span><span>11 個</span></li>
         </ul>
       </section>
 
@@ -183,7 +186,18 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v23：差込軸を太く）</h2>
+        <h2>今回変えたところ（v24：台座込みの組み立て・髪と腕をきちんと分ける）</h2>
+        <ul class="notes">
+          <li><span class="tag">台座</span>台座も組み立ての部品にした。8 個の車輪の下に穴（直径 1.6mm・深さ 3.0mm）をあけ、台座の車輪のくぼみに凸（直径 1.4mm・高さ 2.6mm）を 8 本立てた。車輪がくぼみにはまると凸が穴に入り、置く位置と向きが 1 通りに決まる（前の版の真鍮線は要らない）</li>
+          <li><span class="tag">飾り</span>台座の飾り 11 個の底に足を付け、台座にそれぞれの形の受け穴（すき間 片側 0.12mm）を彫った。棒付きの星と渦巻き飴は棒を 3mm 差す。受け穴は飾りごとに形が違い、合う所は 1 つだけ</li>
+          <li><span class="tag">立つか</span>重心を計算した。台座に留めると約 49° 傾けるまで倒れない（台座を中空にしても約 34°）。台座なしで車輪だけだと約 5° で倒れ、車輪も転がるので、台座に留める作りにした</li>
+          <li><span class="tag">分け方</span>分解したときに毛先に付いていた白いかたまりと板をなくした。前は、腕カバーの口の中に入っている毛先と、左肩のシャツに潜り込んだ房の付け根まで頭の部品に入っていた。組むと隠れて見えない毛先は腕と胴の側に付け、頭の髪は見える所で終わるようにした。あわせて、髪の下の腕カバーとサスペンダーのかけらを本来の部品に戻した</li>
+          <li><span class="tag">確認</span>21 個とも穴のない 1 つの立体。組み立ての順番どおりに外す向きへ動かしたときの重なりはすべて 0.002mm³ 以下。フィギュアを真上から台座へ下ろす途中で、台座にも飾りにも当たらない</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v23：差込軸を太く）</h2>
         <ul class="notes">
           <li><span class="tag">差込軸</span>市販のフィギュアと同じように、合わせ目の断面いっぱいの太い楕円の軸にした。太さは、合わせ目の断面に入るいちばん大きい楕円で決め、受け穴のまわりに 1.0mm 以上の壁を残す（下ろした腕の肩だけ 0.8mm）。腰は細い丸 2 本をやめて楕円 8.6×6.9 mm の 1 本に、脚は 8.4×6.8・7.8×6.3 mm（断面の広さ約 10〜12 倍）、首 3.8×2.9・飴を持つ腕 3.5×2.8・下ろした腕 2.7×2.2・靴 3.6×2.9・3.5×2.8 mm（約 2.3〜4 倍）</li>
           <li><span class="tag">首</span>前は髪をよけるために、頭を首の向きから約 35° 傾けて差していて、太い軸が首からはみ出すので細くしかできなかった。差す向きを約 18° まで首の向きに近づけて、首の中に太い軸が収まるようにした。そのぶん左肩の髪の房の下を少し多く削った（約 24 → 29mm³、髪の下に隠れる所だけ。外から見た形は前と同じ）</li>
@@ -337,6 +351,8 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <section class="compare">
     <h2>元絵・v84・前回との比較</h2>
     <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_kit_v39.jpg" alt="台座込みの組み立て：車輪の下の穴と台座の凸、飾りの足と受け穴、立つかの計算" width="1400" height="1416"></div>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_sep_v39.jpg" alt="髪と腕・肩の分け方の前と今：毛先の下のかたまりと板がなくなった" width="1400" height="1644"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_joints_v38.jpg" alt="差込軸の前と今：腰・脚・首・腕・靴の切り口と軸の大きさ" width="1612" height="1444"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_parts_v38.jpg" alt="印刷用の部品 9 個：組んだ状態・差し込む向きに離した状態・部品ごとの表と裏" width="1840" height="1572"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_figure_fix14.jpg" alt="髪の上に描いていたまつ毛をなくした所と、眉の端の下の白い凸を平らにした所（元絵・前回・今回）" width="1840" height="914"></div>
@@ -441,7 +457,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   qButtons.forEach((b) => b.addEventListener('click', () => { if (mode !== 'figure') setMode('figure', b.dataset.q); else show(b.dataset.q); }));
 
   // ---- 印刷用の部品の表示 ----
-  const EXPLODE = {"torso": [0.0062, 0.0147, 0.0], "armL": [0.0129, 0.005, 0.0023], "head": [0.0098, 0.0279, 0.0085], "armR": [-0.0025, 0.0042, 0.0029], "legR": [-0.0042, -0.0112, -0.0013], "legL": [0.0002, -0.0118, -0.002], "skateR": [-0.0086, -0.0222, -0.0033], "skateL": [0.0006, -0.0238, -0.0031]};   // 部品ごとの離す量（m）。組み立ての手順の、外す向きに沿って
+  const EXPLODE = {"skirt": [0.0, 0.045, 0.0], "torso": [0.0062, 0.0597, 0.0], "armL": [0.0129, 0.05, 0.0023], "head": [0.0098, 0.0729, 0.0085], "armR": [-0.0025, 0.0492, 0.0029], "legR": [-0.0042, 0.0338, -0.0013], "legL": [0.0002, 0.0332, -0.002], "skateR": [-0.0086, 0.0228, -0.0033], "skateL": [0.0006, 0.0212, -0.0031], "deco_big_star": [0.0, 0.012, 0.0], "deco_purple_star": [0.0, 0.012, 0.0], "deco_cloud_panel": [0.0, 0.012, 0.0], "deco_lollipop": [0.0, 0.012, 0.0], "deco_ball_red_l": [0.0, 0.012, 0.0], "deco_ball_cream_l": [0.0, 0.012, 0.0], "deco_ball_purple_l": [0.0, 0.012, 0.0], "deco_wrapped_candy": [0.0, 0.012, 0.0], "deco_ball_cream_r": [0.0, 0.012, 0.0], "deco_ball_red_r": [0.0, 0.012, 0.0], "deco_ball_purple_r": [0.0, 0.012, 0.0]};   // 部品ごとの離す量（m）。組み立ての手順の、外す向きに沿って
   let mode = 'figure', lastQ = null, partsUrl = null;
   const modeBtns = document.querySelectorAll('.modes button');
   const explodeBox = document.getElementById('explode');
@@ -457,7 +473,10 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
     scene.traverse((o) => { if (EXPLODE[o.name] && !(o.parent && EXPLODE[o.parent.name])) nodes.push(o); });
     const seen = new Set(); const list = nodes.filter((o) => (seen.has(o.name) ? false : (seen.add(o.name), true)));
     const to = explodeBox.checked ? 1 : 0;
-    mv.fieldOfView = to ? '34deg' : '26deg';   // 離すと上下に長くなるので、少し引いて全体を入れる
+    // 離すと上下に長くなる（台座から上へ離す）ので、的を全体の真ん中にして引き、全体を入れる。戻すときは自動に
+    { const o = mv.getCameraOrbit();
+      if (to) { mv.maxCameraOrbit = 'auto auto 1.5m'; mv.cameraTarget = '-0.012m 0.105m 0m'; mv.cameraOrbit = o.theta + 'rad ' + o.phi + 'rad 0.62m'; mv.fieldOfView = '36deg'; }
+      else { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = o.theta + 'rad ' + o.phi + 'rad auto'; mv.fieldOfView = '26deg'; } }
     const still = !animate || matchMedia('(prefers-reduced-motion: reduce)').matches;
     const from = list.length ? (list[0].userData.ex || 0) : 0;
     const t0 = performance.now(), dur = 700, id = ++animId;

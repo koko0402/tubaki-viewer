@@ -126,6 +126,8 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
             <button type="button" data-step="4" aria-label="手順 4">4</button>
             <button type="button" data-step="5" aria-label="手順 5">5</button>
             <button type="button" data-step="6" aria-label="手順 6">6</button>
+            <button type="button" data-step="7" aria-label="手順 7">7</button>
+            <button type="button" data-step="8" aria-label="手順 8">8</button>
           </div>
           <p class="stepText" id="stepText" aria-live="polite"></p>
           <div class="nav">
@@ -134,7 +136,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
             <button type="button" id="next">次へ</button>
           </div>
         </div>
-        <p class="sub">灰色の所は切り口（接着する面）と差込軸・受け穴です。合わせ目の中は平らな面で、差込軸は市販のフィギュアと同じく断面いっぱいの太い楕円（回らない）。色は完成品の塗りを目安として付けています。</p>
+        <p class="sub">灰色の所は切り口（接着する面）と差込軸・受け穴です。合わせ目の中は平らな面で、差込軸は市販のフィギュアと同じく断面いっぱいの太い楕円（回らない）。台座は、車輪の下の穴に台座のくぼみの凸が入り、飾りは足を受け穴に差します。色は完成品の塗りを目安として付けています。</p>
       </section>
 
       <section class="box">
@@ -146,7 +148,8 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
         <h2>大きさ</h2>
         <dl>
           <dt>全高（フィギュア）</dt><dd>151.7 mm</dd>
-          <dt>部品の数</dt><dd>9 個</dd>
+          <dt>部品の数</dt><dd>フィギュア 9 個・台座 12 個</dd>
+          <dt>台座との留め方</dt><dd>車輪の下の穴 8 か所に台座の凸</dd>
           <dt>合わせ目のすき間</dt><dd>0.12 mm</dd>
           <dt>差込軸</dt><dd>太い楕円 8 本（短い方の太さ 2.2〜6.9 mm）</dd>
         </dl>
@@ -164,20 +167,26 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
 
   // 部品：名前・大きさ（mm）・塗る色・組み立ての手順（0 はほかの部品を差し込む基準）
   const PARTS = [
-    { id: 'skirt', ja: 'スカート', sub: '腰・太もも・ガーター', size: '46×41×38', step: 0 },
+    { id: 'skirt', ja: 'スカート', sub: '腰・太もも・ガーター', size: '46×42×38', step: 0 },
     { id: 'legR', ja: '脚（画面左）', sub: '靴下', size: '23×54×18', step: 1 },
     { id: 'legL', ja: '脚（画面右）', sub: '靴下', size: '10×55×17', step: 1 },
-    { id: 'skateR', ja: 'スケート靴（画面左）', sub: '底に台座用のピン穴', size: '27×23×18', step: 2 },
-    { id: 'skateL', ja: 'スケート靴（画面右）', sub: '底に台座用のピン穴', size: '17×24×26', step: 2 },
-    { id: 'torso', ja: '胴', sub: 'シャツ・サスペンダー・蝶ネクタイ', size: '36×29×18', step: 3 },
+    { id: 'skateR', ja: 'スケート靴（画面左）', sub: '車輪の下に台座の凸が入る穴 4 か所', size: '27×23×18', step: 2 },
+    { id: 'skateL', ja: 'スケート靴（画面右）', sub: '車輪の下に台座の凸が入る穴 4 か所', size: '17×24×26', step: 2 },
+    { id: 'torso', ja: '胴', sub: 'シャツ・サスペンダー・蝶ネクタイ', size: '35×29×18', step: 3 },
     { id: 'armL', ja: '下ろした腕', sub: '手・腕カバー', size: '22×38×13', step: 3 },
     { id: 'head', ja: '頭', sub: '顔・髪', size: '30×42×29', step: 4 },
     { id: 'armR', ja: '飴を持つ腕', sub: '手・飴・腕カバー', size: '25×34×17', step: 5 },
+    { id: 'kitbase', ja: '台座', sub: '車輪のくぼみに凸 8 本・飾りの受け穴', size: '96×13×96', step: 7 },
+    { id: 'deco', ja: '台座の飾り（11 個）', sub: '星・雲の板・渦巻きの飴・玉・キャンディ', size: '78×48×74', step: 7 },
   ];
+  // 部品ごとの 3D の node の名前（台座の飾りは 11 個をまとめて動かす）
+  const NODES = { deco: ["deco_big_star", "deco_purple_star", "deco_cloud_panel", "deco_lollipop", "deco_ball_red_l", "deco_ball_cream_l", "deco_ball_purple_l", "deco_wrapped_candy", "deco_ball_cream_r", "deco_ball_red_r", "deco_ball_purple_r"] };
   // 部品の中心（m）：その部品だけを見るときのカメラの的
-  const CENTER = { head: [-0.0046, 0.1306, -0.0015], torso: [-0.002, 0.1118, 0.0003], skirt: [-0.0066, 0.0831, 0.0], armR: [-0.0222, 0.1142, 0.0022], armL: [0.0174, 0.0915, -0.0038], legR: [-0.0227, 0.0442, -0.0032], legL: [0.0019, 0.0447, 0.0007], skateR: [-0.0409, 0.0114, -0.0064], skateL: [0.0045, 0.0119, 0.0043] };
+  const CENTER = { head: [-0.0045, 0.1306, -0.0015], torso: [-0.002, 0.1118, 0.0003], skirt: [-0.0066, 0.0831, 0.0], armR: [-0.0222, 0.1142, 0.0022], armL: [0.0174, 0.0915, -0.0038], legR: [-0.0227, 0.0442, -0.0032], legL: [0.0019, 0.0447, 0.0007], skateR: [-0.0409, 0.0115, -0.0064], skateL: [0.0045, 0.0119, 0.0043], kitbase: [-0.016, -0.0037, 0.001], deco: [-0.0172, 0.022, -0.0008] };
   // 離したときの位置のずれ（m）。組み立ての手順の、外す向きに沿う（上半身はまとめてスカートから離し、そこから各部品）
-  const E = {"torso": [0.0062, 0.0147, 0.0], "armL": [0.0129, 0.005, 0.0023], "head": [0.0098, 0.0279, 0.0085], "armR": [-0.0025, 0.0042, 0.0029], "legR": [-0.0042, -0.0112, -0.0013], "legL": [0.0002, -0.0118, -0.002], "skateR": [-0.0086, -0.0222, -0.0033], "skateL": [0.0006, -0.0238, -0.0031], "skirt": [0, 0, 0]};
+  const E = {"skirt": [0.0, 0.045, 0.0], "torso": [0.0062, 0.0597, 0.0], "armL": [0.0129, 0.05, 0.0023], "head": [0.0098, 0.0729, 0.0085], "armR": [-0.0025, 0.0492, 0.0029], "legR": [-0.0042, 0.0338, -0.0013], "legL": [0.0002, 0.0332, -0.002], "skateR": [-0.0086, 0.0228, -0.0033], "skateL": [0.0006, 0.0212, -0.0031], "deco": [0.0, 0.012, 0.0], "kitbase": [0, 0, 0]};
+  const LIFT = E.skirt;   // フィギュアをまとめて台座から上へ離す量
+  const ER = {}; for (const k in E) ER[k] = (k === 'kitbase' || k === 'deco') ? E[k] : [E[k][0] - LIFT[0], E[k][1] - LIFT[1], E[k][2] - LIFT[2]];   // フィギュアの中での離す量
   const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
@@ -185,7 +194,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
   // 各部品の外す向き（単位）：親の部品から離れる向き
   const PARENT = { legR: null, legL: null, skateR: 'legR', skateL: 'legL', torso: null, armL: 'torso', head: 'torso', armR: 'torso' };
   const DIR = {};
-  for (const k in PARENT) DIR[k] = unit(PARENT[k] ? sub(E[k], E[PARENT[k]]) : E[k]);
+  for (const k in PARENT) DIR[k] = unit(PARENT[k] ? sub(ER[k], ER[PARENT[k]]) : ER[k]);
   const ZERO = [0, 0, 0];
 
   const STEPS = [
@@ -195,7 +204,9 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
     '<b>手順 3</b>　上半身は別にまとめます。下ろした腕を、胴の袖へ下から差し込みます。',
     '<b>手順 4</b>　頭を胴にのせます（ほぼ真上から少し前寄りの向きで、頭の下の軸を胴の首の穴へ）。',
     '<b>手順 5</b>　飴を持つ腕を、髪の下から袖へ差し込みます。頭より後に付けるのがこつです。',
-    '<b>手順 6</b>　頭と両腕を付けた上半身を、スカートの上にのせて完成です。',
+    '<b>手順 6</b>　頭と両腕を付けた上半身を、スカートの上にのせます（フィギュアの完成）。',
+    '<b>手順 7</b>　台座の飾り 11 個を、それぞれの形の受け穴へ差し込みます（棒付きの星と渦巻き飴は棒を穴へ）。',
+    '<b>手順 8</b>　フィギュアを真上から台座へ下ろします。8 個の車輪の下の穴に、台座のくぼみの凸が入って立ちます。',
   ];
   // 手順 k のときの、部品ごとの見え方と位置
   function stateAt(k) {
@@ -203,12 +214,15 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
     s.skirt = { v: true, p: ZERO };
     for (const id of ['legR', 'legL']) s[id] = { v: k >= 1, p: ZERO };
     for (const id of ['skateR', 'skateL']) s[id] = { v: k >= 2, p: ZERO };
-    const up = k >= 6 ? ZERO : E.torso;
+    const up = k >= 6 ? ZERO : ER.torso;
     s.torso = { v: k >= 3, p: up }; s.armL = { v: k >= 3, p: up }; s.head = { v: k >= 4, p: up }; s.armR = { v: k >= 5, p: up };
+    // 手順 7：フィギュアは台座の上に浮かせて、台座と飾りを出す。手順 8：フィギュアを台座へ下ろす
+    if (k === 7) for (const id of ['skirt', 'legR', 'legL', 'skateR', 'skateL', 'torso', 'armL', 'head', 'armR']) s[id] = { v: true, p: LIFT };
+    s.kitbase = { v: k >= 7, p: ZERO }; s.deco = { v: k >= 7, p: ZERO };
     return s;
   }
   // 手順 k で新しく出てくる部品の出発点（外す向きに少し離れた所から）
-  const NEWAT = { 1: ['legR', 'legL'], 2: ['skateR', 'skateL'], 3: ['torso', 'armL'], 4: ['head'], 5: ['armR'], 6: [] };
+  const NEWAT = { 1: ['legR', 'legL'], 2: ['skateR', 'skateL'], 3: ['torso', 'armL'], 4: ['head'], 5: ['armR'], 6: [], 7: ['deco'], 8: [] };
   const TRAVEL = 0.02;
 
   // ---- 3D の場面の部品（model-viewer の中の場面を使う） ----
@@ -218,13 +232,15 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
     const sym = Object.getOwnPropertySymbols(mv).find((k) => k.description === 'scene');
     sceneRef = sym && mv[sym];
     if (!sceneRef || !sceneRef.traverse) return false;
-    sceneRef.traverse((o) => { if (E[o.name] && !(o.parent && E[o.parent.name]) && !nodes[o.name]) nodes[o.name] = o; });
-    return Object.keys(nodes).length === 9;
+    const owner = {};
+    for (const p of PARTS) for (const nm of (NODES[p.id] || [p.id])) owner[nm] = p.id;
+    sceneRef.traverse((o) => { const id = owner[o.name]; if (id && !(o.parent && owner[o.parent.name])) (nodes[id] = nodes[id] || []).push(o); });
+    return PARTS.every((p) => nodes[p.id] && nodes[p.id].length === (NODES[p.id] || [p.id]).length);
   }
   const cur = {};   // 部品ごとの今の位置
   function render() { if (sceneRef) { if (sceneRef.updateShadow) sceneRef.updateShadow(); if (sceneRef.queueRender) sceneRef.queueRender(); } }
-  function setPos(id, p) { const o = nodes[id]; if (!o) return; o.position.set(p[0], p[1], p[2]); cur[id] = p; }
-  function setVis(id, v) { const o = nodes[id]; if (o) o.visible = v; }
+  function setPos(id, p) { const os = nodes[id]; if (!os) return; for (const o of os) o.position.set(p[0], p[1], p[2]); cur[id] = p; }
+  function setVis(id, v) { const os = nodes[id]; if (os) for (const o of os) o.visible = v; }
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let animId = 0;
   function animateTo(target, from, dur = 800) {
@@ -246,7 +262,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
   }
 
   // ---- 見かた ----
-  let mode = 'whole', stepNow = 6, isolated = null, playing = false;
+  let mode = 'whole', stepNow = 8, isolated = null, playing = false;
   const segBtns = document.querySelectorAll('.seg button');
   const pExplode = document.getElementById('p-explode'), pSteps = document.getElementById('p-steps');
   const amount = document.getElementById('amount');
@@ -273,12 +289,12 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
     segBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     pExplode.hidden = m !== 'explode'; pSteps.hidden = m !== 'steps';
     if (m === 'whole') { resetCamera('30deg'); caption.textContent = '組んだ形です。「離して見る」「組み立て順」で部品の分かれ方を見られます。'; animateTo(allAt(() => ZERO)); }
-    if (m === 'explode') { wideCamera(0.075, 0.44); caption.textContent = '部品を、差し込む向きに沿って離しています。下のつまみで離す量を変えられます。'; animateTo(allAt((id) => mul(E[id], 1.6 * amount.value / 100))); }
-    if (m === 'steps') { wideCamera(0.085, 0.40); goStep(0, true); }
+    if (m === 'explode') { wideCamera(0.11, 0.62); caption.textContent = '部品を、差し込む向きに沿って離しています。下のつまみで離す量を変えられます。'; animateTo(allAt((id) => mul(E[id], amount.value / 100))); }
+    if (m === 'steps') { wideCamera(0.10, 0.56); goStep(0, true); }
   }
   segBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   amount.addEventListener('input', () => {
-    const v = 1.6 * amount.value / 100; animId++;
+    const v = amount.value / 100; animId++;
     for (const p of PARTS) { setVis(p.id, true); setPos(p.id, mul(E[p.id], v)); }
     render();
   });
@@ -287,12 +303,12 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
     stepNow = k;
     stepBtns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.step === k)));
     stepText.innerHTML = STEPS[k];
-    document.getElementById('prev').disabled = k <= 0; document.getElementById('next').disabled = k >= 6;
+    document.getElementById('prev').disabled = k <= 0; document.getElementById('next').disabled = k >= 8;
     caption.innerHTML = STEPS[k];
     const target = stateAt(k); const from = {};
     if (!jump && NEWAT[k]) {
       for (const id of NEWAT[k]) {
-        const base = target[id].p; const d = (id === 'torso' || id === 'armL') && k === 3 ? DIR[id] : DIR[id];
+        const base = target[id].p; const d = id === 'deco' ? [0, 1, 0] : DIR[id];
         from[id] = add(base, mul(d, TRAVEL));
         if (id === 'torso') from[id] = add(base, [0, 0.03, 0]);       // 胴は上から出てくる
       }
@@ -302,14 +318,14 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
   }
   stepBtns.forEach((b) => b.addEventListener('click', () => { stopPlay(); goStep(+b.dataset.step, false); }));
   document.getElementById('prev').addEventListener('click', () => { stopPlay(); if (stepNow > 0) goStep(stepNow - 1, true); });
-  document.getElementById('next').addEventListener('click', () => { stopPlay(); if (stepNow < 6) goStep(stepNow + 1, false); });
+  document.getElementById('next').addEventListener('click', () => { stopPlay(); if (stepNow < 8) goStep(stepNow + 1, false); });
   const playBtn = document.getElementById('play');
   function stopPlay() { playing = false; playBtn.textContent = '自動で見る'; }
   playBtn.addEventListener('click', async () => {
     if (playing) { stopPlay(); return; }
     playing = true; playBtn.textContent = '止める';
     await goStep(0, true);
-    for (let k = 1; k <= 6 && playing; k++) {
+    for (let k = 1; k <= 8 && playing; k++) {
       await new Promise((r) => setTimeout(r, 700));
       if (!playing) break;
       await goStep(k, false);
@@ -319,7 +335,7 @@ dd { margin: 0; text-align: right; font-family: var(--font-num); font-variant-nu
 
   // ---- 部品の一覧（タップでその部品だけ） ----
   const plist = document.getElementById('plist');
-  const STEPMARK = ['◎', '①', '②', '③', '④', '⑤', '⑥'];
+  const STEPMARK = ['◎', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
   for (const p of PARTS) {
     const li = document.createElement('li');
     li.innerHTML = '<button type="button" aria-pressed="false" data-id="' + p.id + '"><span class="no">' + STEPMARK[p.step] + '</span>' +
