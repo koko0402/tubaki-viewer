@@ -6,6 +6,6 @@
 - `parts.html`：分割した部品だけを見るページ（スマホ向け）
 - `tsubaki_light.glb`：軽い模型（台座つき、約 9MB）
 - `tsubaki_full.glb`：高画質の模型（台座つき、約 19MB）
-- `tsubaki_parts.glb`：印刷用の部品と台座（組み立て・分解図用、約 11MB）
-- `tsubaki_print.glb`：印刷する形の確認用（細い所・直した所の色分け、約 9MB）
+- `tsubaki_parts.glb`：印刷用の部品と台座（組み立て・分解図用、約 14MB）
+- `tsubaki_print.glb`：印刷する形の確認用（前の版から変えた所の色分け、約 9MB）
 - `compare_*.jpg` / `issues_*.jpg`：最新の変更の比較画像
