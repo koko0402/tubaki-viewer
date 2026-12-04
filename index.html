@@ -85,6 +85,8 @@ ol.steps li::marker { color: var(--accent); font-weight: 700; }
 .plist span:last-child { font-family: var(--font-num); color: var(--muted); font-variant-numeric: tabular-nums; }
 .modes { grid-template-columns: repeat(2, 1fr); }
 .toggle input:disabled + span { color: var(--muted); }
+.sw { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; vertical-align: -0.1em; margin: 0 3px 0 6px; border: 1px solid rgba(0,0,0,.2); }
+.sw-g { background: #b4b4b0; } .sw-o { background: #f0a030; } .sw-t { background: #50c896; }
 ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { model-viewer { --progress-bar-height: 0; } }
 </style>
@@ -128,9 +130,11 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
         <div class="views modes" role="group" aria-label="表示するもの">
           <button type="button" data-mode="figure" aria-pressed="true">完成品</button>
           <button type="button" data-mode="parts" aria-pressed="false">印刷用の部品</button>
+          <button type="button" data-mode="print" aria-pressed="false">変えた所（v41）</button>
         </div>
         <label class="toggle" for="explode"><input type="checkbox" id="explode" disabled> <span>部品を差し込む向きに離して見る</span></label>
         <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けたフィギュア 9 個と、台座 12 個（本体と飾り 11 個）、靴の底のピン 2 本です。灰色の所は切り口（接着面）と差込軸・受け穴で、塗らずに接着します。</p>
+        <p class="sub" id="printLegend" hidden>「変えた所（v41）」は印刷する形そのもの（STL を見やすく軽くしたもの）です。<span class="sw sw-g"></span>灰色＝前の版（v40）と同じ形、<span class="sw sw-o"></span>だいだい色＝刷ったときに欠ける所・詰まる所を直すため肉を足した所（0.05mm 以上）、<span class="sw sw-t"></span>緑＝太ももを太くして動いた所。顔の絵と色は省いています。</p>
       </section>
 
       <section class="box">
@@ -187,7 +191,22 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v25：靴の底の 3mm ピン）</h2>
+        <h2>今回変えたところ（v26：印刷用の部品 v41。刷ったときに欠ける所・詰まる所）</h2>
+        <ul class="notes">
+          <li><span class="tag">袖のふち</span>飴を持つ腕の袖の口のふち（水色）を内側へ厚くした。厚さ 0.5mm 未満の所 67 → 9.6mm²</li>
+          <li><span class="tag">裾と太もも</span>スカートの裾の裏と画面右の太ももの間の、樹脂が詰まる 0.3mm 以内のすき間を埋めた（44 → 1.8mm²）</li>
+          <li><span class="tag">差込口</span>胴の袖の口とスカートの腰のふちを厚くした。0.5mm 未満は 15 → 5.3mm²、26 → 9.2mm²。差し込む相手とのすき間 0.12mm は残したので、相手に当たらない側しか厚くできず、1mm 未満は 104 → 90mm²、67 → 70mm² とあまり減っていない</li>
+          <li><span class="tag">靴の口</span>測り直すと、前に「1mm 未満 22・16mm²」と出ていたのはほとんどが靴ひもの浮き出しの厚みで、口のふちはもともと厚かった（ひもを除くと 3.7 → 4.0mm²、4.4 → 4.0mm²）。靴ひもの飾りと前の飾り板は前の形のまま（一度ひもと飾り板のふちまで太らせてしまったので、戻した）</li>
+          <li><span class="tag">細い所</span>そのほかの厚さ 0.5mm 未満の所を 0.55mm に。髪は 0.5mm 未満の所だけ、いちばん厚くした所でも片側 0.4mm 程度で、ぱっと見の太さは変えていない。0.5mm 未満の所は部品の表面の約 0.13%（前 1.05%）</li>
+          <li><span class="tag">太もも</span>表面を外へ最大 0.4mm（太さで約 7%）。膝の上から付け根へなだらかに太くした</li>
+          <li><span class="tag">かけら</span>下ろした腕の手首に残っていた小さなかけらを取り、まわりを 0.55mm にした（手首のふちの 0.5mm 未満 3.0 → 2.2mm²。少し残る）</li>
+          <li><span class="tag">確認</span>面が自分の中で突き抜けている所（自己交差）0 か所、組み立ての順番どおりに差し込む道筋で当たる所 0 か所、台座・飾りとの重なり 0。台座に留めて約 49° まで倒れない</li>
+          <li><span class="tag">見方</span>「表示するもの」の「変えた所（v41）」で、印刷する形そのものを見られる。だいだい色が肉を足した所、緑が太ももを太くして動いた所</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v25：靴の底の 3mm ピン）</h2>
         <ul class="notes">
           <li><span class="tag">ピン</span>左右の靴の底板（車輪の間）の真ん中に直径 3.2mm の穴（靴の中へ約 7mm）、台座の同じ位置に深さ 6mm の穴をあけ、直径 3mm・長さ 17.5mm のピンで留めるようにした（印刷するか、直径 3mm の真鍮線を切って使う）。ピン 1 本の曲げの強さは車輪の凸の約 10 本分（同じ樹脂で、太さの 3 乗の比）。凸は位置決め、ピンは強さの役目</li>
           <li><span class="tag">確認</span>ピンは台座・靴と重ならず、穴のまわりの靴の肉は 95% の所で 1.16mm 以上。靴の差込穴（脚の軸の受け穴）とも離れている。重心・倒れにくさは変わらない（台座に留めて約 49°）</li>
@@ -361,6 +380,9 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <section class="compare">
     <h2>元絵・v84・前回との比較</h2>
     <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_fix_v41.jpg" alt="v41 で直した所（袖のふち・裾と太もものすき間・差込口・靴の口・左腕のかけら・細い毛束・太もも）の前と今" width="1244" height="1904"></div>
+    <div class="scroll"><img loading="lazy" decoding="async" src="compare_thigh_v41.jpg" alt="太ももを少し太く（v41）：正面・斜め前・横・後ろの前と今。今の段に前の輪郭を赤い線で重ねたもの" width="1270" height="828"></div>
+    <div class="scroll"><img loading="lazy" decoding="async" src="issues_v40.jpg" alt="前の版（v40）で見つけた、フィギュアにする上での問題点（①〜⑧）" width="1400" height="1088"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_kit_v40.jpg" alt="台座込みの組み立て：靴の底の 3mm ピン、車輪の下の穴と台座の凸、飾りの足と受け穴、立つかの計算" width="1400" height="1416"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_sep_v39.jpg" alt="髪と腕・肩の分け方の前と今：毛先の下のかたまりと板がなくなった" width="1400" height="1644"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_joints_v38.jpg" alt="差込軸の前と今：腰・脚・首・腕・靴の切り口と軸の大きさ" width="1612" height="1444"></div>
@@ -381,8 +403,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       <li><span class="tag">細かい所</span>耳のつけ根のまわりに、肌と髪の色の境目がぎざぎざの所が少し残る</li>
       <li><span class="tag">肘</span>強く拡大すると、足した二の腕にごく細いすじが少し見える所がある（色の塗り方の細かさの限界）</li>
       <li><span class="tag">首の後ろ</span>切り取った毛束の付け根が、襟の上の縁に小さな丸い出っぱり（約 0.5mm）として残る。すぐ裏が襟なので、襟を削らずに取り切れなかった。上に残った毛束の先は少し平らに切れている</li>
-      <li><span class="tag">印刷向け</span>左右の太ももの前・外側・後ろで、スカートの裾の裏が太ももにごく近い所がある（光造形では樹脂が詰まるおそれ）。パーツ分けのときに、裾を少し離すか、くっつけるかを決めたい</li>
-      <li><span class="tag">印刷向け</span>厚み 0.5mm 未満の所が全体の約 0.34%（前回 0.30%）。増えたのは、飴を持つ腕の袖の口の縁（腕カバーを短くして、これまで腕カバーとくっついていた縁が単独になった。2 か所で合わせて 7mm² ほど、いちばん薄い所 0.02mm）と、腕カバーの内側のすき間の壁。左の太ももの前のスカートの裏の近い所（各 1mm² ほど）も残る。パーツ分けのときに、袖の縁を厚くするなどまとめて直したい</li>
+      <li><span class="tag">印刷向け</span>顔の横の毛束などに 1mm より細く長い所が残る（頭の部品で約 326mm²）。髪の見た目を変えないために残した。サポートは髪の内側から付け、粘りのあるレジンを使うと安心。胴の袖の口とスカートの腰のふちも 0.5〜1mm の所が残る</li>
       <li><span class="tag">スカートの中</span>真下からスカートの中を見上げると、左の太ももの前（フリルの下）に、灰色の小さな破片のような陰が少し残る（前回より減った）。ふつうの角度からは見えない</li>
       <li><span class="tag">横まつ毛</span>元絵では目尻の跳ねの先が顔の横の髪の上まで描かれているが、今は指示どおり顔の範囲だけに描いているので、跳ねは顔のふちで止まる（元絵より少し短く見える）</li>
       <li><span class="tag">台座</span>第2案。飾りの大きさ・数・位置、市松の四角の大きさ、色の濃さは、見てもらってから合わせたい。紫の雲の板の形は参考画像より丸い（波の形は簡単にしている）</li>
@@ -468,7 +489,8 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
 
   // ---- 印刷用の部品の表示 ----
   const EXPLODE = {"skirt": [0.0, 0.045, 0.0], "torso": [0.0062, 0.0597, 0.0], "armL": [0.0129, 0.05, 0.0023], "head": [0.0098, 0.0729, 0.0085], "armR": [-0.0025, 0.0492, 0.0029], "legR": [-0.0042, 0.0338, -0.0013], "legL": [0.0002, 0.0332, -0.002], "skateR": [-0.0086, 0.0228, -0.0033], "skateL": [0.0006, 0.0212, -0.0031], "deco_big_star": [0.0, 0.012, 0.0], "deco_purple_star": [0.0, 0.012, 0.0], "deco_cloud_panel": [0.0, 0.012, 0.0], "deco_lollipop": [0.0, 0.012, 0.0], "deco_ball_red_l": [0.0, 0.012, 0.0], "deco_ball_cream_l": [0.0, 0.012, 0.0], "deco_ball_purple_l": [0.0, 0.012, 0.0], "deco_wrapped_candy": [0.0, 0.012, 0.0], "deco_ball_cream_r": [0.0, 0.012, 0.0], "deco_ball_red_r": [0.0, 0.012, 0.0], "deco_ball_purple_r": [0.0, 0.012, 0.0], "pinR": [0.0, 0.01, 0.0], "pinL": [0.0, 0.01, 0.0]};   // 部品ごとの離す量（m）。組み立ての手順の、外す向きに沿って
-  let mode = 'figure', lastQ = null, partsUrl = null;
+  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null;
+  const printLegend = document.getElementById('printLegend');
   const modeBtns = document.querySelectorAll('.modes button');
   const explodeBox = document.getElementById('explode');
   function sceneOf() {
@@ -478,7 +500,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   let animId = 0;
   function applyExplode(animate) {
     const scene = sceneOf();
-    if (!scene || !scene.traverse || mode !== 'parts') return;
+    if (!scene || !scene.traverse || mode === 'figure') return;
     const nodes = [];
     scene.traverse((o) => { if (EXPLODE[o.name] && !(o.parent && EXPLODE[o.parent.name])) nodes.push(o); });
     const seen = new Set(); const list = nodes.filter((o) => (seen.has(o.name) ? false : (seen.add(o.name), true)));
@@ -504,14 +526,22 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   async function setMode(m, q) {
     if (loading) return;
     modeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === m)));
-    if (m === 'parts') {
-      mode = 'parts'; lastQ = current || lastQ;
+    printLegend.hidden = m !== 'print';
+    if (m === 'parts' || m === 'print') {
+      if (mode === 'figure') lastQ = current || lastQ;
+      mode = m;
       explodeBox.disabled = false; baseBox.disabled = true;
       loading = true;
       try {
-        if (!partsUrl) partsUrl = 'tsubaki_parts.glb';
-        mv.src = partsUrl; current = 'parts';
-      } catch (e) { say('印刷用の部品を読み込めませんでした。ページを再読み込みしてください。'); }
+        if (m === 'parts') {
+          if (!partsUrl) partsUrl = 'tsubaki_parts.glb';
+          mv.src = partsUrl;
+        } else {
+          if (!printUrl) printUrl = 'tsubaki_print.glb';
+          mv.src = printUrl;
+        }
+        current = m;
+      } catch (e) { say('部品のデータを読み込めませんでした。ページを再読み込みしてください。'); }
       loading = false;
     } else {
       mode = 'figure'; explodeBox.disabled = true; baseBox.disabled = false; mv.fieldOfView = '26deg';
@@ -521,7 +551,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   }
   modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   explodeBox.addEventListener('change', () => applyExplode(true));
-  mv.addEventListener('load', () => { if (mode === 'parts') { explodeBox.checked = explodeBox.checked; applyExplode(false); } });
+  mv.addEventListener('load', () => { if (mode !== 'figure') { explodeBox.checked = explodeBox.checked; applyExplode(false); } });
   if (!webglOk()) {
     say('この端末・ブラウザでは 3D 表示（WebGL）が使えません。別のブラウザでお試しください。');
   } else {
