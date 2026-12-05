@@ -87,7 +87,26 @@ ol.steps li::marker { color: var(--accent); font-weight: 700; }
 .toggle input:disabled + span { color: var(--muted); }
 .sw { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; vertical-align: -0.1em; margin: 0 3px 0 6px; border: 1px solid rgba(0,0,0,.2); }
 .sw-g { background: #b4b4b0; } .sw-o { background: #f0a030; } .sw-t { background: #50c896; }
+.sw-b { background: #7896c8; } .sw-p { background: #aa46be; } .sw-r { background: #e12323; } .sw-s { background: #8c8c8c; }
 ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+/* 豊橋で刷る手順 */
+.guide h2 { font-size: 18px; font-weight: 900; color: var(--fg); letter-spacing: .02em; }
+.guide h3 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
+.guide .lead2 { margin: 0; color: var(--muted); max-width: 80ch; font-size: 14px; }
+.guide .warn { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.75; }
+.gcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 24px; align-items: start; }
+.gcols > div { display: grid; gap: 6px; min-width: 0; }
+.gul, .gol { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+.gol li::marker { color: var(--accent); font-weight: 700; }
+.gdl { grid-template-columns: 5.5em 1fr; }
+.gdl dd { text-align: left; font-family: var(--font-body); font-size: 14px; }
+.gtab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.gtab th, .gtab td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.gtab th { font-size: 12px; color: var(--muted); font-weight: 700; }
+.gtab td:last-child { white-space: nowrap; font-family: var(--font-num); font-variant-numeric: tabular-nums; text-align: right; }
+.gtab th:last-child { text-align: right; }
+.gtab tr.tot td { font-weight: 900; border-bottom: none; }
+@media (max-width: 520px) { .gtab td:nth-child(2), .gtab th:nth-child(2) { display: none; } }
 @media (prefers-reduced-motion: reduce) { model-viewer { --progress-bar-height: 0; } }
 </style>
 </head>
@@ -98,6 +117,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <header>
     <h1>椿 フィギュア版（受け取ったモデルの形＋v84の中身）</h1>
     <p class="lead">形は受け取ったモデル、顔の絵・飴を持つ手・スケート靴は元絵準拠版（v84）から。元絵と作者の背面ラフに合わせて、元絵にない凹凸を消し、色漏れを直しました。台座は参考画像の作り（第2案）をのせています。ドラッグで回転、ピンチやホイールで拡大できます。スマホ・タブレットでは軽い模型から開きます。</p>
+    <p class="lead"><a href="#form4" style="color: var(--accent); font-weight: 700;">豊橋（Form 4）で刷る手順へ</a></p>
     <p class="lead"><a href="https://koko0402.github.io/tubaki-viewer/parts.html" style="color: var(--accent); font-weight: 700;">分割版（印刷用の部品 9 個）だけを見るページ（スマホ向け・公開）</a></p>
   </header>
 
@@ -131,10 +151,12 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
           <button type="button" data-mode="figure" aria-pressed="true">完成品</button>
           <button type="button" data-mode="parts" aria-pressed="false">印刷用の部品</button>
           <button type="button" data-mode="print" aria-pressed="false">変えた所（v42）</button>
+          <button type="button" data-mode="orient" aria-pressed="false">印刷の向き（Form 4）</button>
         </div>
         <label class="toggle" for="explode"><input type="checkbox" id="explode" disabled> <span>部品を差し込む向きに離して見る</span></label>
         <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けたフィギュア 9 個と、台座 12 個（本体と飾り 11 個）、靴の底のピン 2 本です。灰色の所は、となりの部品と触れ合う面（接着面・差込軸・受け穴、髪が服に触れる所など）で、塗らずに接着します。組むと隠れる所です。</p>
         <p class="sub" id="printLegend" hidden>「変えた所（v42）」は印刷する形そのもの（STL を見やすく軽くしたもの）です。<span class="sw sw-g"></span>灰色＝前の版（v41）と同じ形、<span class="sw sw-o"></span>だいだい色＝部品の合わせ目に残っていた薄いヒレ（厚さ 0.7mm 未満）を取り除いた所（0.05mm 以上）。頭（髪）は変えていません。顔の絵と色は省いています。</p>
+        <p class="sub" id="orientLegend" hidden>「印刷の向き（Form 4）」は、豊橋の Form 4（造形台 200×125mm）に置くときの向きと並べ方のめやすです。左が 1 回目（フィギュアの部品 9 個・飾り 11 個・ピン 3 本）、右が 2 回目（台座本体。20°傾けて、机に接する底にサポートを付ける）。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際は PreForm が付ける）。サポートが付く所：<span class="sw sw-o"></span>オレンジ＝見える面（跡をやすりでならす）、<span class="sw sw-b"></span>青＝組むと隠れる面、<span class="sw sw-p"></span>紫＝受け穴・軸、<span class="sw sw-r"></span>赤＝顔（0 か所）。刷る手順は、ページの下の「豊橋で刷る手順」にあります。</p>
       </section>
 
       <section class="box">
@@ -191,7 +213,21 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v27：部品別の表示・太もも裏・印刷用の部品 v42）</h2>
+        <h2>今回変えたところ（v28：豊橋の Form 4 で刷る向き・手順）</h2>
+        <ul class="notes">
+          <li><span class="tag">目的</span>メイカーズラボとよはしの Form 4 で、試し刷りなしの 1 回で刷り切るための準備</li>
+          <li><span class="tag">向き</span>部品ごとに、どの向きで刷るかを決めた STL を作った（1500 通りの向きを点数で比べる）。顔・受け穴の中にサポートが付かず、見える面に付く所が少なく、サポートが届かない面が少ない向き。形は v42 と同じで、回して置き直しただけ</li>
+          <li><span class="tag">吸盤</span>最初に作った向きを、Formlabs が失敗の原因として注意している「口が上を向いた空洞（カップ）」で確かめ直したところ、スカート（逆さにした裾の中）368mm² と、台座（平らに置いたお盆のくぼみ全体）6,004mm² の大きなカップが見つかった。スカートは着ている向きのまま立て、台座は 20°傾けて底にサポートを付ける形に直した</li>
+          <li><span class="tag">空気抜き</span>スカートは、腰の差込口（上）と脚の差込口（下）が反対を向くので、どの向きでもどれか 1 つがカップになる。腰の差込口の底から右脚の差込口の底へ、直径 2mm の空気抜きを通した（腰と太ももの中を約 32mm。まわりの壁は大部分で 3〜5mm。組むと見えない）。形を変えたのはここだけ</li>
+          <li><span class="tag">残るもの</span>口の小さいカップ（どれも 30mm² 未満）は残る。頭の後ろ髪の内側（いちばん広いもので 28mm²・深さ 2〜4mm）、胴の袖の差込口のまわり（13mm² 以下。1 つは細く、深さ約 13mm）、台座の受け穴（24mm² 以下・深さ 2mm 以下）、スカート・左の靴（13mm² 以下・浅い）。口の小さい穴は問題になりにくいとされるが（フォーラムでの経験談）、公式の基準ではない</li>
+          <li><span class="tag">並べ方</span>2 回に分ける。1 回目＝フィギュアの部品 9・飾り 11・ピン 3（約 1 時間 46 分）、2 回目＝台座本体（約 1 時間 21 分）。台座まで 1 回にまとめるのは、部品の間をかなり詰めないと入らないのでやめた</li>
+          <li><span class="tag">手順</span>電話で聞くこと・当日の流れ・PreForm の操作・持ち物・料金のめやすを、ページの下の「豊橋で刷る手順」にまとめた</li>
+          <li><span class="tag">見方</span>「印刷の向き（Form 4）」で、造形台に置いた様子とサポートの付く所を見られる</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v27：部品別の表示・太もも裏・印刷用の部品 v42）</h2>
         <ul class="notes">
           <li><span class="tag">部品別の表示</span>「印刷用の部品」で、触れ合う所がボロボロに見えていたのを直した。原因は 2 つ。①表示：部品の面に絵を貼るとき、近くの別の部品の色まで拾っていた（髪に白い粒、スカートの上に青いトゲ）うえ、陰の向き（法線）が入っておらず面が角ばって見えていた。②印刷データ：部品を分けたときの服の布の端（厚さ 0.3〜0.6mm）が、合わせ目のふちにギザギザのヒレとして残っていた</li>
           <li><span class="tag">表示の直し方</span>絵は「組んだときに見える面」だけに貼り、となりの部品と触れ合う面・相手の中に入る面は灰色にした。陰の向きも入れて、なめらかに見えるようにした</li>
@@ -391,9 +427,114 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
     </aside>
   </div>
 
+<section class="box guide" id="form4">
+  <h2>豊橋（メイカーズラボとよはし・Form 4）で刷る手順</h2>
+  <p class="lead2">試し刷りなしの 1 回で終えるための手順です。データは向きを決めて並べるだけの状態にしてあります（形は v42 と同じ。スカートだけ、組むと見えない空気抜きの穴を 1 本足しました）。ビューアの「印刷の向き（Form 4）」で、造形台に置いた様子とサポートの付く所を見られます。時間・樹脂・料金は見積もりで、当日は PreForm（Formlabs の無料ソフト）が出す数字が正しい数字です。</p>
+  <div class="warn"><b>いちばん大事な所：</b>PreForm で STL を読み込んだら、<b>向きは変えない</b>（自動の向き・ワンクリック印刷は使わない）。サポートと並べ方だけ自動で作る。そのあと「Show Cups（カップの表示）」で黄色い所がないか、顔にサポートの点がないかを見てから刷る。</div>
+  <div class="gcols">
+    <div>
+      <h3>ひと目でわかるまとめ</h3>
+      <dl class="gdl">
+        <dt>刷る回数</dt><dd>2 回（同じ日に続けて）</dd>
+        <dt>1 回目</dt><dd>フィギュア 9・飾り 11・ピン 3<br>約 1時間46分（1時間40分〜2時間46分）</dd>
+        <dt>2 回目</dt><dd>台座本体（20.0°傾ける）<br>約 1時間21分（1時間17分〜2時間07分）</dd>
+        <dt>樹脂</dt><dd>部品だけで 48 ml＋74 ml<br>サポート込みで約 145〜160 ml</dd>
+        <dt>積層ピッチ</dt><dd>0.05 mm（見積もりはこの設定）</dd>
+        <dt>カップ</dt><dd>大きいものはなし<br>（口の小さいものが少し残る）</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>行く前に電話で聞くこと（予約のとき）</h3>
+      <ul class="gul">
+        <li>Form 4 を、講習のあとに続けて 4〜5 時間使えるか（2 回刷る）。初めてなので機材講習が要る：講習の日時・時間・料金</li>
+        <li>使える樹脂の種類と色。<b>グレー（Grey）</b>がいちばんよい（細かい所が見やすく、塗りやすい）。なければ白（White）。透明・黒・柔らかい樹脂は避けたい</li>
+        <li>洗う機械（Form Wash）と固める機械（Form Cure）があって、その日に使えるか</li>
+        <li>使用料は、刷っている時間で数えるか、予約した時間で数えるか。会員の種類（学生なら学生会員があるか）</li>
+        <li>データは USB メモリで持ち込んで、ラボのパソコンの PreForm で作業してよいか</li>
+        <li>支払いは現金のみか（ラボのページでは現金のみ）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>当日の流れ</h3>
+      <ol class="gol">
+        <li>受付・会員登録・機材講習</li>
+        <li>PreForm で 1 回目のデータを作る（右の「PreForm の操作」。15〜30 分）</li>
+        <li>1 回目を刷る（約 1時間46分）。刷っている間は待つだけ</li>
+        <li>終わったら、造形台ごと外して部品をはがし、洗う（Form Wash）→ 乾かす → 固める（Form Cure）。時間と手順はラボの指示に従う</li>
+        <li>1 回目の部品を洗って乾かしている間に、2 回目（台座）のデータを作って刷る（約 1時間21分）</li>
+        <li>サポートを外し、部品を袋に分けて持ち帰る</li>
+      </ol>
+      <p class="sub">刷る時間だけで約 2時間57分〜4時間53分。講習と後片付けを入れると、半日（5〜6 時間）みておくと安心です（推測）。</p>
+    </div>
+    <div>
+      <h3>PreForm の操作（1 回目）</h3>
+      <ol class="gol">
+        <li>新しいジョブで、プリンター＝Form 4、材料＝ラボの樹脂（例：Grey V5）、積層ピッチ＝0.05mm を選ぶ</li>
+        <li>フォルダ「form4_job1」の STL 23 個を全部選んで開く（単位を聞かれたら mm）</li>
+        <li><b>向きは変えない。</b>向きの自動設定・ワンクリック印刷は使わない（せっかく決めた向きが変わるため）</li>
+        <li>サポート：全部を選んで自動生成。設定は最初のまま</li>
+        <li>並べ方：自動配置（入らないと言われたら、造形台の大きさの設定が Form 4 になっているかを見る）</li>
+        <li>確認①：ジョブ情報（Job Info）の「Show Cups」をオン。スカートや台座の広い範囲が黄色なら、向きが変わっているので STL を読み込み直す。頭の後ろ髪の内側・胴の袖の口・台座の受け穴に小さな黄色が出るのは、こちらでも分かっている口の小さいカップ（下の「うまくいかなかったとき」）</li>
+        <li>確認②：赤い印（サポートが足りない所）がないか。頭を回して、顔にサポートの点がないか</li>
+        <li>確認③：樹脂の量と時間が、上のまとめと大きく違わないか</li>
+        <li>プリンターへ送って刷る</li>
+      </ol>
+      <p class="sub">2 回目は「form4_job2」の台座の STL 1 個で同じ手順。台座が斜めに傾いて見えるのが正しい向きです（平らに戻さない。戻すとお盆のくぼみ全体がカップになる）。</p>
+    </div>
+    <div>
+      <h3>刷り終わったら</h3>
+      <ul class="gul">
+        <li>固める前の部品と樹脂は素手でさわらない（ニトリル手袋）</li>
+        <li>サポートは、根元を少し残してニッパーで 1 本ずつ切り、残りをやすり（#400 → #800）でならす。腕・指・毛先・ピンは、ねじらずに切る</li>
+        <li>オレンジの所（ビューアの「印刷の向き」）は見える面にサポートが付く所。やすりで平らにしてから塗る</li>
+        <li>小さい飾り（玉 6 個・星・キャンディ）とピンは、すぐ小袋へ（なくしやすい）</li>
+        <li>スカートには、腰の差込口の底から右脚の差込口の底へ抜ける直径 2mm の空気抜きがある（組むと見えない）。洗ったあと、両方の口から光が通るか見る。詰まっていたら細い針金で通す</li>
+      </ul>
+      <h3>持ち物</h3>
+      <ul class="gul">
+        <li>USB メモリ（このキットの STL）、スマホ（このページ）</li>
+        <li>ニトリル手袋、片刃の精密ニッパー、紙やすり #400・#800、チャック付きの小袋</li>
+        <li>現金（料金のめやすは下）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>組むときに合わなかったら</h3>
+      <ul class="gul">
+        <li>差込軸がきつい：軸の側を #400 で少しずつ削る（受け穴は削らない）</li>
+        <li>ゆるい：ゼリー状の瞬間接着剤で留める</li>
+        <li>フィギュアが台座に乗らない：車輪の下の凸を少し削る（位置は靴の底のピンで決まる）</li>
+        <li>飾りが入らない：飾りの足を削る</li>
+      </ul>
+      <h3>うまくいかなかったとき</h3>
+      <ul class="gul">
+        <li>「Show Cups」で小さな黄色が出たら：口の小さい穴は問題になりにくい（Formlabs のフォーラムでの経験談。公式の基準ではない）。心配ならスタッフに見てもらう。直すなら、その部品だけ 10〜15° 傾けてサポートを作り直す（Formlabs の対処法）</li>
+        <li>途中で失敗したら：スタッフに見てもらう。はがれた部品だけ刷り直せる（STL は部品ごと）</li>
+        <li>時間が足りないとき：台座は別の日でもよい。学校の FDM でも刷れる（平らに置いてサポートなし。受け穴のきつさは削って合わせる）</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <h3>お金のめやす（見積もり）</h3>
+    <table class="gtab">
+      <thead><tr><th>項目</th><th>計算</th><th>めやす</th></tr></thead>
+      <tbody>
+        <tr><td>樹脂（1 回目）</td><td>約 60〜70 ml × 5ml ¥100</td><td>¥1,200〜1,400</td></tr>
+        <tr><td>樹脂（2 回目）</td><td>約 85〜90 ml × 5ml ¥100</td><td>¥1,700〜1,800</td></tr>
+        <tr><td>機械の使用料</td><td>刷る時間 約 3.0〜4.9 時間 × ¥500</td><td>¥1,500〜2,400</td></tr>
+        <tr><td>会員</td><td>学生 12 か月 ¥1,000／個人 3 か月 ¥3,000</td><td>¥1,000〜3,000</td></tr>
+        <tr><td>機材講習</td><td>要確認</td><td>—</td></tr>
+        <tr class="tot"><td>合計</td><td>講習の料金を除く</td><td>約 ¥5,400〜8,600</td></tr>
+      </tbody>
+    </table>
+    <p class="sub">料金はラボのページ（Form 4：樹脂 5ml ごとに ¥100、会員の使用料 1 時間 ¥500）から。サポートの量は推測で、PreForm の表示で決まります。使用料を予約した時間で数える場合は、その分増えます。</p>
+  </div>
+</section>
+
   <section class="compare">
     <h2>元絵・v84・前回との比較</h2>
     <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="orient_v43b.jpg" alt="豊橋の Form 4 で刷る向きと並べ方：1 回目（前・後ろ・真上）と 2 回目（傾けた台座）" width="1242" height="1050"></div>
+    <div class="scroll"><img loading="lazy" decoding="async" src="cups_v43b.jpg" alt="吸盤（カップ）になる向きの直しの前と今：スカート・台座・頭・胴・スケート靴の断面" width="1120" height="1198"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_parts_v42.jpg" alt="部品別の表示の前（v41）と今（v42）：腰の合わせ目・スカート上面・胴の下・頭の後ろ・胸元・袖の口・胴の横・太ももの上" width="2606" height="922"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_thigh_fix_v42.jpg" alt="太ももの裏の傷・むらの前（v41）と今（v42）" width="1584" height="850"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_fix_v41.jpg" alt="v41 で直した所（袖のふち・裾と太もものすき間・差込口・靴の口・左腕のかけら・細い毛束・太もも）の前と今" width="1244" height="1904"></div>
@@ -505,8 +646,9 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
 
   // ---- 印刷用の部品の表示 ----
   const EXPLODE = {"skirt": [0.0, 0.045, 0.0], "torso": [0.0062, 0.0597, 0.0], "armL": [0.0129, 0.05, 0.0023], "head": [0.0098, 0.0729, 0.0085], "armR": [-0.0025, 0.0492, 0.0029], "legR": [-0.0042, 0.0338, -0.0013], "legL": [0.0002, 0.0332, -0.002], "skateR": [-0.0086, 0.0228, -0.0033], "skateL": [0.0006, 0.0212, -0.0031], "deco_big_star": [0.0, 0.012, 0.0], "deco_purple_star": [0.0, 0.012, 0.0], "deco_cloud_panel": [0.0, 0.012, 0.0], "deco_lollipop": [0.0, 0.012, 0.0], "deco_ball_red_l": [0.0, 0.012, 0.0], "deco_ball_cream_l": [0.0, 0.012, 0.0], "deco_ball_purple_l": [0.0, 0.012, 0.0], "deco_wrapped_candy": [0.0, 0.012, 0.0], "deco_ball_cream_r": [0.0, 0.012, 0.0], "deco_ball_red_r": [0.0, 0.012, 0.0], "deco_ball_purple_r": [0.0, 0.012, 0.0], "pinR": [0.0, 0.01, 0.0], "pinL": [0.0, 0.01, 0.0]};   // 部品ごとの離す量（m）。組み立ての手順の、外す向きに沿って
-  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null;
+  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null, orientUrl = null;
   const printLegend = document.getElementById('printLegend');
+  const orientLegend = document.getElementById('orientLegend');
   const modeBtns = document.querySelectorAll('.modes button');
   const explodeBox = document.getElementById('explode');
   function sceneOf() {
@@ -516,7 +658,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   let animId = 0;
   function applyExplode(animate) {
     const scene = sceneOf();
-    if (!scene || !scene.traverse || mode === 'figure') return;
+    if (!scene || !scene.traverse || mode === 'figure' || mode === 'orient') return;
     const nodes = [];
     scene.traverse((o) => { if (EXPLODE[o.name] && !(o.parent && EXPLODE[o.parent.name])) nodes.push(o); });
     const seen = new Set(); const list = nodes.filter((o) => (seen.has(o.name) ? false : (seen.add(o.name), true)));
@@ -541,26 +683,35 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   }
   async function setMode(m, q) {
     if (loading) return;
+    const prev = mode;
     modeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === m)));
     printLegend.hidden = m !== 'print';
-    if (m === 'parts' || m === 'print') {
+    orientLegend.hidden = m !== 'orient';
+    if (m === 'parts' || m === 'print' || m === 'orient') {
       if (mode === 'figure') lastQ = current || lastQ;
       mode = m;
-      explodeBox.disabled = false; baseBox.disabled = true;
+      explodeBox.disabled = m === 'orient'; baseBox.disabled = true;
+      if (m === 'orient') explodeBox.checked = false;
       loading = true;
       try {
+        if (prev === 'orient' && m !== 'orient') { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '20deg 82deg auto'; mv.fieldOfView = '26deg'; }
         if (m === 'parts') {
           if (!partsUrl) partsUrl = 'tsubaki_parts.glb';
           mv.src = partsUrl;
-        } else {
+        } else if (m === 'print') {
           if (!printUrl) printUrl = 'tsubaki_print.glb';
           mv.src = printUrl;
+        } else {
+          if (!orientUrl) orientUrl = 'tsubaki_orient.glb';
+          mv.src = orientUrl;
+          mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '0deg 55deg auto'; mv.fieldOfView = '30deg';
         }
         current = m;
       } catch (e) { say('部品のデータを読み込めませんでした。ページを再読み込みしてください。'); }
       loading = false;
     } else {
       mode = 'figure'; explodeBox.disabled = true; baseBox.disabled = false; mv.fieldOfView = '26deg';
+      if (prev === 'orient') { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '20deg 82deg auto'; }
       const want = q || lastQ || (small ? 'light' : 'full');
       current = null; await show(want);
     }
