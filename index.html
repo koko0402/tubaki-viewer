@@ -87,7 +87,7 @@ ol.steps li::marker { color: var(--accent); font-weight: 700; }
 .toggle input:disabled + span { color: var(--muted); }
 .sw { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; vertical-align: -0.1em; margin: 0 3px 0 6px; border: 1px solid rgba(0,0,0,.2); }
 .sw-g { background: #b4b4b0; } .sw-o { background: #f0a030; } .sw-t { background: #50c896; }
-.sw-b { background: #7896c8; } .sw-p { background: #aa46be; } .sw-r { background: #e12323; } .sw-s { background: #8c8c8c; }
+.sw-b { background: #7896c8; } .sw-p { background: #aa46be; } .sw-r { background: #e12323; } .sw-s { background: #8c8c8c; } .sw-sp { background: #3ca05a; }
 ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 /* 豊橋で刷る手順 */
 .guide h2 { font-size: 18px; font-weight: 900; color: var(--fg); letter-spacing: .02em; }
@@ -156,7 +156,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
         <label class="toggle" for="explode"><input type="checkbox" id="explode" disabled> <span>部品を差し込む向きに離して見る</span></label>
         <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けたフィギュア 9 個と、台座 12 個（本体と飾り 11 個）、靴の底のピン 2 本です。灰色の所は、となりの部品と触れ合う面（接着面・差込軸・受け穴、髪が肩に乗る所など）で、塗らずに接着します。組むと隠れる所です。飴を持つ腕の腕カバーと髪は接着せず 0.2mm 離してあるので、髪の下になる所も灰色にせず、腕カバーの縞・髪の色で表示しています。肩の髪の下・スカートの左手の下・スカートに触れる腕カバーも接着しないので、まわりと同じ服の色（肩は水色、スカートは赤と水色、腕カバーは黄と黒の縞）で表示しています。</p>
         <p class="sub" id="printLegend" hidden>「変えた所（v46）」は印刷する形そのもの（STL を見やすく軽くしたもの）です。<span class="sw sw-g"></span>灰色＝前の版（v45）と同じ形、<span class="sw sw-o"></span>だいだい色＝今回形を直した所（v45 と比べて 0.05mm 以上）：下ろした腕の付け根（差込軸）、飴を持つ腕の付け根（袖に入る所）、スカートの腰（胴をのせる面のふち）と左手が触れる所、頭の下側（首まわり・うなじ・腕に面した髪の下側）。胴・脚・スケート靴は変えていません。顔の絵と色は省いています。（v45 までのこの表示は、ずっと前の版と比べた変更の合計になっていました。v46 から 1 つ前の版と比べるように直しました）</p>
-        <p class="sub" id="orientLegend" hidden>「印刷の向き（Form 4）」は、豊橋の Form 4（造形台 200×125mm）に置くときの向きと並べ方のめやすです。左が 1 回目（フィギュアの部品 9 個・飾り 11 個・ピン 3 本）、右が 2 回目（台座本体。20°傾けて、机に接する底にサポートを付ける）。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際は PreForm が付ける）。サポートが付く所：<span class="sw sw-o"></span>オレンジ＝見える面（跡をやすりでならす）、<span class="sw sw-b"></span>青＝組むと隠れる面、<span class="sw sw-p"></span>紫＝受け穴・軸、<span class="sw sw-r"></span>赤＝顔（0 か所）。刷る手順は、ページの下の「豊橋で刷る手順」にあります。</p>
+        <p class="sub" id="orientLegend" hidden>「印刷の向き（Form 4）」は、豊橋の Form 4（造形台 200×125mm）に置くときの向きと並べ方のめやすです。左が 1 回目（フィギュアの部品 9 個・飾り 11 個・ピン 3 本。<span class="sw sw-sp"></span>緑の台の 2 本は予備の腕）、右が 2 回目（台座本体。20°傾けて、机に接する底にサポートを付ける）。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際は PreForm が付ける）。サポートが付く所：<span class="sw sw-o"></span>オレンジ＝見える面（跡をやすりでならす）、<span class="sw sw-b"></span>青＝組むと隠れる面、<span class="sw sw-p"></span>紫＝受け穴・軸、<span class="sw sw-r"></span>赤＝顔（0 か所）。刷る手順は、ページの下の「豊橋で刷る手順」にあります。</p>
       </section>
 
       <section class="box">
@@ -213,7 +213,20 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v31：部品を離して見たときの付け根・腰・首まわり）</h2>
+        <h2>今回変えたところ（v32：キットの中身と PreForm の練習）</h2>
+        <ul class="notes">
+          <li><span class="tag">目的</span>「直せる部分は直して」「家の PreForm で事前に全部やっておく」への対応。豊橋で 1 回で刷り終えるために、行く前に家でできることを全部できる形にする</li>
+          <li><span class="tag">形</span>部品の形は v46 と同じ。直せるか調べた 3 か所は、直すと別の所が悪くなるのでそのままにした（下の「変えなかった所」）</li>
+          <li><span class="tag">キット</span>印刷キットを v47 にして 4 つ足した。①顔のデカール画像（v43〜v46 のキットに入れ忘れていた）②組み立て・塗装の説明（README.txt）③折れやすい腕の予備 2 本（form4_job1_spare）④家の PreForm での練習の手順と当日の時間割（PreForm_練習と当日の流れ.txt）</li>
+          <li><span class="tag">予備の腕</span>サポートを外すときにいちばん折れやすい 2 本（飴を持つ腕・下ろした腕）。1 回目に足して刷る。「印刷の向き」の左に<span class="sw sw-sp"></span>緑の台の 2 本として足した。造形台の約 46% → 約 52%。いちばん背の高い部品は同じなので、刷る時間はほとんど変わらない見込み（推測。家の PreForm の数字で確かめる）。樹脂は 3〜4 ml 増える</li>
+          <li><span class="tag">練習ガイド</span><a href="https://claude.ai/artifact/N4a4kqutCBd81ALqcctQqq" target="_blank" rel="noopener">PreForm の練習と当日の流れ</a>（別のページ）。家でできること・できないこと、練習 4 つ、見る所の目安、記録シート、当日の時間割。チェックした所はその端末に残る</li>
+          <li><span class="tag">変えなかった所</span>①頭の後ろ髪の内側の吸盤（いちばん広い所 31mm²）：毛束どうしのすき間で、埋めると毛束がくっついて見える。家の PreForm の「Show Cups」で黄色になるかを見て、なるなら頭だけ 5〜15° 傾けてサポートを作り直す（Formlabs の対処法）。②スカートの上の面の後ろの「耳」2 つ：胴の裾から 0.12〜0.2mm の所に沿う接合面で、組むと隠れる。平らにすると腰の合わせ目の作り直しになる。③飴を持つ腕の手首の近くの薄い所（0.09mm²・厚さ 0.03mm）：Form 4 の 1 画素（約 0.05mm）より小さい。自動で削る処理を試したが、かえって形が乱れた（穴の数が 12 → 16 に増えた）ので使わなかった</li>
+          <li><span class="tag">確認</span>予備の腕は form4_job1 の腕と同じ形。キットの STL はどれも閉じた立体。組んだときの見た目は v46 と同じ</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v31：部品を離して見たときの付け根・腰・首まわり）</h2>
         <ul class="notes">
           <li><span class="tag">目的</span>「分解状態でも服が削れたり髪がごちゃったりしないようにしたい」への対応。部品を離して見たときに、服がえぐれたように見える所・髪のかけらがごちゃついて見える所を、組んだときの見た目を変えずに直す</li>
           <li><span class="tag">原因</span>①下ろした腕の付け根：袖に入る所の切り口がでこぼこで、差込軸のまわりがえぐれたように見えていた。②飴を持つ腕の付け根：袖の中に隠れる所に、薄いめくれと、ほかの部品の跡のくぼみが残っていた。③スカートの腰：胴をのせる面のふちが、めくれたぎざぎざになっていた。④頭の下側：首のまわりの薄い輪、うなじの細いかけら、飴を持つ腕に面した髪の下側の薄いはがれが残っていた。⑤表示：胴の肩の上が、頭と触れ合う面として広く灰色に塗られていた</li>
@@ -470,13 +483,14 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
 <section class="box guide" id="form4">
   <h2>豊橋（メイカーズラボとよはし・Form 4）で刷る手順</h2>
   <p class="lead2">試し刷りなしの 1 回で終えるための手順です。データは向きを決めて並べるだけの状態にしてあります（形は v42 と同じ。スカートだけ、組むと見えない空気抜きの穴を 1 本足しました。v44〜v46 で飴を持つ腕・頭・胴・スカート・下ろした腕の触れ合う所と付け根を直しましたが、向き・並べ方・時間は同じです）。ビューアの「印刷の向き（Form 4）」で、造形台に置いた様子とサポートの付く所を見られます。時間・樹脂・料金は見積もりで、当日は PreForm（Formlabs の無料ソフト）が出す数字が正しい数字です。</p>
+  <p class="lead2"><b>行く前に：</b>PreForm は無料で、プリンターがなくても、サポート作り・カップの表示・時間と樹脂の見積もりまでできます。印刷キット v47 の STL で、当日の作業を家で 1 回通しておいてください。手順・見る所の目安・記録シート・当日の時間割は <a href="https://claude.ai/artifact/N4a4kqutCBd81ALqcctQqq" target="_blank" rel="noopener">PreForm の練習と当日の流れ</a>（別のページ）にまとめました。キットには折れやすい腕の予備 2 本（form4_job1_spare）も入っています。</p>
   <div class="warn"><b>いちばん大事な所：</b>PreForm で STL を読み込んだら、<b>向きは変えない</b>（自動の向き・ワンクリック印刷は使わない）。サポートと並べ方だけ自動で作る。そのあと「Show Cups（カップの表示）」で黄色い所がないか、顔にサポートの点がないかを見てから刷る。</div>
   <div class="gcols">
     <div>
       <h3>ひと目でわかるまとめ</h3>
       <dl class="gdl">
         <dt>刷る回数</dt><dd>2 回（同じ日に続けて）</dd>
-        <dt>1 回目</dt><dd>フィギュア 9・飾り 11・ピン 3<br>約 1時間46分（1時間40分〜2時間46分）</dd>
+        <dt>1 回目</dt><dd>フィギュア 9・飾り 11・ピン 3（＋予備の腕 2）<br>約 1時間46分（1時間40分〜2時間46分）</dd>
         <dt>2 回目</dt><dd>台座本体（20.0°傾ける）<br>約 1時間21分（1時間17分〜2時間07分）</dd>
         <dt>樹脂</dt><dd>部品だけで 48 ml＋74 ml<br>サポート込みで約 145〜160 ml</dd>
         <dt>積層ピッチ</dt><dd>0.05 mm（見積もりはこの設定）</dd>
@@ -498,7 +512,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       <h3>当日の流れ</h3>
       <ol class="gol">
         <li>受付・会員登録・機材講習</li>
-        <li>PreForm で 1 回目のデータを作る（右の「PreForm の操作」。15〜30 分）</li>
+        <li>家で作って保存した 1 回目の .form を開く。開けない・警告が出るときは、STL から作り直す（右の「PreForm の操作」。15〜30 分）。樹脂をラボのものに変えたら、サポートを自動で付け直す</li>
         <li>1 回目を刷る（約 1時間46分）。刷っている間は待つだけ</li>
         <li>終わったら、造形台ごと外して部品をはがし、洗う（Form Wash）→ 乾かす → 固める（Form Cure）。時間と手順はラボの指示に従う</li>
         <li>1 回目の部品を洗って乾かしている間に、2 回目（台座）のデータを作って刷る（約 1時間21分）</li>
@@ -510,7 +524,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       <h3>PreForm の操作（1 回目）</h3>
       <ol class="gol">
         <li>新しいジョブで、プリンター＝Form 4、材料＝ラボの樹脂（例：Grey V5）、積層ピッチ＝0.05mm を選ぶ</li>
-        <li>フォルダ「form4_job1」の STL 23 個を全部選んで開く（単位を聞かれたら mm）</li>
+        <li>フォルダ「form4_job1」の STL 23 個を全部選んで開く（単位を聞かれたら mm）。予備の腕も刷るなら「form4_job1_spare」の 2 個も開く</li>
         <li><b>向きは変えない。</b>向きの自動設定・ワンクリック印刷は使わない（せっかく決めた向きが変わるため）</li>
         <li>サポート：全部を選んで自動生成。設定は最初のまま</li>
         <li>並べ方：自動配置（入らないと言われたら、造形台の大きさの設定が Form 4 になっているかを見る）</li>
@@ -573,6 +587,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <section class="compare">
     <h2>元絵・v84・前回との比較</h2>
     <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="orient_v47.jpg" alt="1 回目の並べ方の、予備の腕なし（v46）と予備の腕つき（v47）：真上とななめ前。緑の台の 2 本が予備の腕" width="1242" height="1076"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_parts_v46.jpg" alt="部品を離して見たときの、直す前（v45）と直した後（v46）：胴の首の穴のまわりと肩・飴を持つ腕と下ろした腕の付け根・スカートの腰と左手の下・頭の下側とうなじ" width="1980" height="1836"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_raw_v46.jpg" alt="色なしの形で見た、直す前（v45）と直した後（v46）：下ろした腕の付け根・飴を持つ腕の付け根・スカートの腰・頭の下側・スカートの左手の跡" width="1680" height="3500"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_orig_v46.jpg" alt="元絵と、組み立てた v45・v46（正面・ななめ・後ろ）" width="2214" height="750"></div>
@@ -610,7 +625,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       <li><span class="tag">スカートの中</span>真下からスカートの中を見上げると、左の太ももの前（フリルの下）に、灰色の小さな破片のような陰が少し残る（前回より減った）。ふつうの角度からは見えない</li>
       <li><span class="tag">横まつ毛</span>元絵では目尻の跳ねの先が顔の横の髪の上まで描かれているが、今は指示どおり顔の範囲だけに描いているので、跳ねは顔のふちで止まる（元絵より少し短く見える）</li>
       <li><span class="tag">台座</span>第2案。飾りの大きさ・数・位置、市松の四角の大きさ、色の濃さは、見てもらってから合わせたい。紫の雲の板の形は参考画像より丸い（波の形は簡単にしている）</li>
-      <li><span class="tag">部品分け</span>「印刷用の部品」の表示は、組んだときに見える面に完成品と同じ絵と色を使い、触れ合う面・差込軸・受け穴を灰色にしている。スカートの上の面（胴をのせる接着面）のふちは v46 でならしたが、後ろに耳のような小さな出っぱりが 2 つ残る。袖の口の中にも細かいギザギザが少し残る（どちらも組むと隠れる所）。きれいな平らな接着面にするには、腰の合わせ目を平らに切り直す必要があり、合わせ目の作り直しになる。試し刷りはしていないので、すき間 0.12mm・軸の余裕（片側 0.10〜0.15mm）は光造形でよく使う値（プリンターによっては調整が要る）</li>
+      <li><span class="tag">部品分け</span>「印刷用の部品」の表示は、組んだときに見える面に完成品と同じ絵と色を使い、触れ合う面・差込軸・受け穴を灰色にしている。スカートの上の面（胴をのせる接着面）のふちは v46 でならしたが、後ろに耳のような小さな出っぱりが 2 つ残る。袖の口の中にも細かいギザギザが少し残る（どちらも組むと隠れる所）。v47 で調べると、耳は胴の裾から 0.12〜0.2mm の所に沿う接合面だった。きれいな平らな接着面にするには、腰の合わせ目を平らに切り直す必要があり、合わせ目の作り直しになる（組んだときにすき間が見えるおそれがあるので、今はしない）。試し刷りはしていないので、すき間 0.12mm・軸の余裕（片側 0.10〜0.15mm）は光造形でよく使う値（プリンターによっては調整が要る）</li>
     </ul>
   </section>
 </div>
