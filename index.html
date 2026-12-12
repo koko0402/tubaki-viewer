@@ -215,7 +215,19 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v33：学校の HALOT-X1 で刷る準備）</h2>
+        <h2>今回変えたところ（v34：HALOT BOX の家での練習）</h2>
+        <ul class="notes">
+          <li><span class="tag">目的</span>「PreForm は使えないの？」への対応。PreForm は Formlabs のプリンター専用で、学校の HALOT-X1 には使えない。代わりに家の PC に HALOT BOX（Creality の無料のスライサー）を入れて、学校で刷る前の準備を家で全部できるようにする</li>
+          <li><span class="tag">形</span>フィギュア・台座・はめあい見本の形と向きは v33 と同じ（STL も同じファイル）</li>
+          <li><span class="tag">練習ガイド</span><a href="https://claude.ai/artifact/4q6k9a3NEQhURYsXL1U5bJ" target="_blank" rel="noopener">HALOT BOX の練習と学校の流れ</a>（別のページ）。入れ方、練習 4 つ（はめあい見本・1 回目・台座・わざと間違える）、見る所の目安、記録シート、試し刷りの日と本番の日の時間割。チェックと記録はその端末に残る</li>
+          <li><span class="tag">直した所</span>HALOT BOX は部品をまとめてサポートを付けられない（Creality の FAQ）。v33 の手順に「全部の部品にサポートを自動で付ける」と書いていたのを「1 つずつ付ける（25 回）」に直した（下の「学校（HALOT-X1）で刷る手順」と README_school.txt）。学校でいきなりやると 1 時間近くかかる見込み（推測）なので、家で 1 回やっておくのがいちばん効く</li>
+          <li><span class="tag">キット</span>学校用キット v48 の zip に、同じ内容のテキスト版「HALOT_BOX_練習と学校の流れ.txt」を足した（zip の名前はそのまま）</li>
+          <li><span class="tag">確認</span>本番の STL 26 個はどれも閉じた立体で、HALOT BOX の修復は要らない。練習ガイドは幅 400px でも横にはみ出さない</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v33：学校の HALOT-X1 で刷る準備）</h2>
         <ul class="notes">
           <li><span class="tag">目的</span>「基本学校でやりたい」への対応。学校の光造形プリンター（HALOT-X1 の予定）で、失敗を少なく刷れるようにする</li>
           <li><span class="tag">形</span>フィギュアと台座の形・部品の向きは v47 と同じ（STL も同じファイル）。組んだときの見た目も v47 と同じ</li>
@@ -499,6 +511,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <h2>学校（HALOT-X1）で刷る手順</h2>
   <p class="lead2">学校の光造形プリンター（Creality HALOT-X1 の予定）で刷るための手順です。部品のデータは豊橋用の印刷キット v47 の STL をそのまま使います（フォルダ名は form4_job1 のままですが、向きは光造形ならどの機種でも同じです）。HALOT-X1 の造形台（211.68×118.37mm）にも 1 回目の 25 個が全部入ります。並べた様子はビューアの「学校で刷る（HALOT-X1）」で見られます。時間と樹脂は見積もり（推測）で、スライスしたあとにスライサーが出す数字が正しい数字です。</p>
   <div class="warn"><b>いちばん大事な所：</b>①最初に「はめあい見本」だけを刷って、差込軸の入り具合を確かめる（約 30 分）。②スライサーでは機種に <b>HALOT-X1</b> を選び、機種の設定（解像度など）は変えない。違う機種で作ったファイルは「Model file verification error」で読めない（Creality の FAQ）。③STL の<b>向きは変えない</b>（回転・「平らに置く」・くり抜きは使わない）。サポートと並べ方だけ自動で作る。</div>
+  <p class="lead2"><b>家での練習：</b><a href="https://claude.ai/artifact/4q6k9a3NEQhURYsXL1U5bJ" target="_blank" rel="noopener">HALOT BOX の練習と学校の流れ</a>（別のページ）。家の PC に HALOT BOX（無料）を入れて、見本・1 回目・台座のデータを作り、時間と樹脂を記録しておく手順と、試し刷りの日・本番の日の時間割です。PreForm は Formlabs のプリンター専用なので、学校の HALOT-X1 には使えません。</p>
   <div class="gcols">
     <div>
       <h3>ひと目でわかるまとめ</h3>
@@ -542,7 +555,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
         <li>「ファイルを開く（Open File）」で、キット v47 の「form4_job1」の STL 23 個を全部選ぶ。予備の腕も刷るなら「form4_job1_spare」の 2 個も</li>
         <li><b>向きは変えない</b>（回転・平らに置く・くり抜き・ハニカムは使わない）</li>
         <li>右の「パラメータ設定（Parameter）」で学校の樹脂を選ぶ。積層ピッチ 0.05mm</li>
-        <li>上の「サポート（Support）」の画面で、全部の部品にサポートを自動で付ける（ボタンの名前は版で違うかもしれない：推測）。土台（ラフト）は付ける</li>
+        <li>上の「サポート（Support）」の画面で、部品を 1 つずつ選んでサポートを自動で付ける。HALOT BOX は部品をまとめて付けられない（Creality の FAQ）ので、25 回くり返す（ボタンの名前は版で違うかもしれない：推測）。土台（ラフト）は付ける</li>
         <li>左の「自動配置（Automatic layout）」で並べる。部品のふちを造形台の継ぎ目（はずしやすい台の切れ目。V4.6.1.4101 以上で線が出る）の上に置かない（Creality の FAQ）</li>
         <li>確認：顔にサポートの点がないか（頭を回して見る）。「2D 断面（2D Section）」で、宙に浮いた所がないか</li>
         <li>スライス（Slice）して、時間と樹脂の量が上のまとめと大きく違わないか見る</li>
