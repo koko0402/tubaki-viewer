@@ -87,7 +87,7 @@ ol.steps li::marker { color: var(--accent); font-weight: 700; }
 .toggle input:disabled + span { color: var(--muted); }
 .sw { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; vertical-align: -0.1em; margin: 0 3px 0 6px; border: 1px solid rgba(0,0,0,.2); }
 .sw-g { background: #b4b4b0; } .sw-o { background: #f0a030; } .sw-t { background: #50c896; }
-.sw-b { background: #7896c8; } .sw-p { background: #aa46be; } .sw-r { background: #e12323; } .sw-s { background: #8c8c8c; } .sw-sp { background: #3ca05a; }
+.sw-b { background: #7896c8; } .sw-p { background: #aa46be; } .sw-r { background: #e12323; } .sw-s { background: #8c8c8c; } .sw-sp { background: #3ca05a; } .sw-f { background: #46aab9; }
 ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 /* 豊橋で刷る手順 */
 .guide h2 { font-size: 18px; font-weight: 900; color: var(--fg); letter-spacing: .02em; }
@@ -152,11 +152,13 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
           <button type="button" data-mode="parts" aria-pressed="false">印刷用の部品</button>
           <button type="button" data-mode="print" aria-pressed="false">変えた所（v46）</button>
           <button type="button" data-mode="orient" aria-pressed="false">印刷の向き（Form 4）</button>
+          <button type="button" data-mode="halot" aria-pressed="false">学校で刷る（HALOT-X1）</button>
         </div>
         <label class="toggle" for="explode"><input type="checkbox" id="explode" disabled> <span>部品を差し込む向きに離して見る</span></label>
         <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けたフィギュア 9 個と、台座 12 個（本体と飾り 11 個）、靴の底のピン 2 本です。灰色の所は、となりの部品と触れ合う面（接着面・差込軸・受け穴、髪が肩に乗る所など）で、塗らずに接着します。組むと隠れる所です。飴を持つ腕の腕カバーと髪は接着せず 0.2mm 離してあるので、髪の下になる所も灰色にせず、腕カバーの縞・髪の色で表示しています。肩の髪の下・スカートの左手の下・スカートに触れる腕カバーも接着しないので、まわりと同じ服の色（肩は水色、スカートは赤と水色、腕カバーは黄と黒の縞）で表示しています。</p>
         <p class="sub" id="printLegend" hidden>「変えた所（v46）」は印刷する形そのもの（STL を見やすく軽くしたもの）です。<span class="sw sw-g"></span>灰色＝前の版（v45）と同じ形、<span class="sw sw-o"></span>だいだい色＝今回形を直した所（v45 と比べて 0.05mm 以上）：下ろした腕の付け根（差込軸）、飴を持つ腕の付け根（袖に入る所）、スカートの腰（胴をのせる面のふち）と左手が触れる所、頭の下側（首まわり・うなじ・腕に面した髪の下側）。胴・脚・スケート靴は変えていません。顔の絵と色は省いています。（v45 までのこの表示は、ずっと前の版と比べた変更の合計になっていました。v46 から 1 つ前の版と比べるように直しました）</p>
         <p class="sub" id="orientLegend" hidden>「印刷の向き（Form 4）」は、豊橋の Form 4（造形台 200×125mm）に置くときの向きと並べ方のめやすです。左が 1 回目（フィギュアの部品 9 個・飾り 11 個・ピン 3 本。<span class="sw sw-sp"></span>緑の台の 2 本は予備の腕）、右が 2 回目（台座本体。20°傾けて、机に接する底にサポートを付ける）。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際は PreForm が付ける）。サポートが付く所：<span class="sw sw-o"></span>オレンジ＝見える面（跡をやすりでならす）、<span class="sw sw-b"></span>青＝組むと隠れる面、<span class="sw sw-p"></span>紫＝受け穴・軸、<span class="sw sw-r"></span>赤＝顔（0 か所）。刷る手順は、ページの下の「豊橋で刷る手順」にあります。</p>
+        <p class="sub" id="halotLegend" hidden>「学校で刷る（HALOT-X1）」は、学校の光造形プリンター（造形台 211.68×118.37mm）に置くときの並べ方のめやすです。左から、<b>試し刷り</b>（<span class="sw sw-f"></span>青緑＝はめあい見本 14 個。サポートなしで台にじかに置く）、<b>1 回目</b>（フィギュアの部品 9 個・飾り 11 個・ピン 3 本。<span class="sw sw-sp"></span>緑の台の 2 本は予備の腕）、<b>2 回目</b>（台座本体。20°傾ける）。部品の向きは Form 4 と同じです。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際はスライサーが付ける）。サポートが付く所の色は「印刷の向き（Form 4）」と同じ。刷る手順は、ページの下の「学校（HALOT-X1）で刷る手順」にあります。</p>
       </section>
 
       <section class="box">
@@ -213,7 +215,20 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v32：キットの中身と PreForm の練習）</h2>
+        <h2>今回変えたところ（v33：学校の HALOT-X1 で刷る準備）</h2>
+        <ul class="notes">
+          <li><span class="tag">目的</span>「基本学校でやりたい」への対応。学校の光造形プリンター（HALOT-X1 の予定）で、失敗を少なく刷れるようにする</li>
+          <li><span class="tag">形</span>フィギュアと台座の形・部品の向きは v47 と同じ（STL も同じファイル）。組んだときの見た目も v47 と同じ</li>
+          <li><span class="tag">はめあい見本</span>本番の前に刷る小さな見本 14 個を作った（約 30 分・樹脂 約 23ml・サポートなし）。差込軸 4 種類（小さい楕円＝首・腕・足首、大きい楕円＝腰・脚の付け根、車輪の軸、台のピン）の穴を、すき間 0.05〜0.25mm の 5 段で並べ、数字を浮き彫りにした。軸の太さ・長さ・先の面取り、穴の深さ・入口の広げ方は本物と同じ作り方。本番で横向きに刷られる穴（足首・車輪・靴の側のピン）は、見本も横向きに刷る</li>
+          <li><span class="tag">並べ方</span>HALOT-X1 の造形台（211.68×118.37mm）に、試し刷り・1 回目・2 回目を並べた。1 回目は予備の腕も入れて全部入る（台の約 52%）。表示するものの「学校で刷る（HALOT-X1）」で見られる</li>
+          <li><span class="tag">手順</span>ページの下に「学校（HALOT-X1）で刷る手順」を足した（先生に聞くこと・試し刷りの見方・HALOT BOX の操作・樹脂の設定・注意）。同じ内容をキット v48 の README_school.txt にも入れた</li>
+          <li><span class="tag">時間</span>光造形は、いちばん背の高い部品で時間が決まる。1 回目 約 2時間20分・2 回目 約 1時間48分（推測。1 層 5.5〜7.5 秒として計算）。Form 4 の見積もり（1時間46分・1時間21分）より長めに見ている</li>
+          <li><span class="tag">確認</span>見本はどれも閉じた立体。穴と軸の寸法を断面で測り、設計どおり（例：小さい軸 3.60×2.88mm に対して穴 3.70〜4.10mm）。浮き彫りの文字の線は 0.5mm 以上。1 回目の部品の STL は v47 のキットと同じファイル（中身を照合）</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v32：キットの中身と PreForm の練習）</h2>
         <ul class="notes">
           <li><span class="tag">目的</span>「直せる部分は直して」「家の PreForm で事前に全部やっておく」への対応。豊橋で 1 回で刷り終えるために、行く前に家でできることを全部できる形にする</li>
           <li><span class="tag">形</span>部品の形は v46 と同じ。直せるか調べた 3 か所は、直すと別の所が悪くなるのでそのままにした（下の「変えなかった所」）</li>
@@ -480,6 +495,106 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
     </aside>
   </div>
 
+<section class="box guide" id="halot">
+  <h2>学校（HALOT-X1）で刷る手順</h2>
+  <p class="lead2">学校の光造形プリンター（Creality HALOT-X1 の予定）で刷るための手順です。部品のデータは豊橋用の印刷キット v47 の STL をそのまま使います（フォルダ名は form4_job1 のままですが、向きは光造形ならどの機種でも同じです）。HALOT-X1 の造形台（211.68×118.37mm）にも 1 回目の 25 個が全部入ります。並べた様子はビューアの「学校で刷る（HALOT-X1）」で見られます。時間と樹脂は見積もり（推測）で、スライスしたあとにスライサーが出す数字が正しい数字です。</p>
+  <div class="warn"><b>いちばん大事な所：</b>①最初に「はめあい見本」だけを刷って、差込軸の入り具合を確かめる（約 30 分）。②スライサーでは機種に <b>HALOT-X1</b> を選び、機種の設定（解像度など）は変えない。違う機種で作ったファイルは「Model file verification error」で読めない（Creality の FAQ）。③STL の<b>向きは変えない</b>（回転・「平らに置く」・くり抜きは使わない）。サポートと並べ方だけ自動で作る。</div>
+  <div class="gcols">
+    <div>
+      <h3>ひと目でわかるまとめ</h3>
+      <dl class="gdl">
+        <dt>刷る回数</dt><dd>3 回（試し刷り → 1 回目 → 2 回目）。同じ日でなくてよい</dd>
+        <dt>試し刷り</dt><dd>はめあい見本 14 個（サポートなし）<br>約 33 分（28〜37 分）・樹脂 約 23 ml</dd>
+        <dt>1 回目</dt><dd>フィギュア 9・飾り 11・ピン 3（＋予備の腕 2）<br>約 2時間20分（1時間59分〜2時間41分）・約 58 ml</dd>
+        <dt>2 回目</dt><dd>台座本体（20°傾ける）<br>約 1時間48分（1時間32分〜2時間04分）・約 85 ml</dd>
+        <dt>樹脂の合計</dt><dd>約 170 ml（サポートの分は推測）</dd>
+        <dt>積層ピッチ</dt><dd>0.05 mm（スライサーの初めの値。見積もりもこの設定）</dd>
+      </dl>
+      <p class="sub">時間は「高さ ÷ 0.05mm × 1 層 5.5〜7.5 秒」と、最初の 5 層の長い露光から出した推測です。光造形は、台に並べた数ではなく、いちばん背の高い部品の高さで時間が決まります。</p>
+    </div>
+    <div>
+      <h3>先生に聞くこと</h3>
+      <ul class="gul">
+        <li>機種名（本体のラベル）：HALOT-X1・X1 Neo・X1 Max のどれか。Neo と Max は造形台の大きさが違うので、分かれば並べ方を作り直す</li>
+        <li>スライサー（HALOT BOX・CHITUBOX・Lychee Slicer のどれか）と、学校のパソコンを使ってよいか。HALOT BOX は V4.6.1.4101 以上が要る。CHITUBOX はプリンターに付いてきた USB メモリの版を使う（どちらも Creality の FAQ）</li>
+        <li>樹脂の種類と色。折れにくい ABS-Like があればそれがよい。色はグレーか白（塗りやすい）。樹脂代はだれが払うか（約 170 ml）</li>
+        <li>洗う液（IPA＝95% 以上のアルコール。水洗い樹脂なら水）と、固める UV の道具があるか</li>
+        <li>刷っている間（最長 2時間40分ほど）その場を離れてよいか。放課後に刷ってよいか</li>
+        <li>手袋・換気・残った樹脂の片付け方（学校の決まり）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>試し刷り（はめあい見本）</h3>
+      <ol class="gol">
+        <li>キット v48 の「fit_test」フォルダの <b>fit_test_all.stl</b> を開く（14 個が 1 つのファイルに並んでいる）</li>
+        <li>サポートは付けない。台にじかに置いたまま（持ち上げない）</li>
+        <li>樹脂の設定は学校の樹脂のもの（下の「樹脂の設定」）。スライスして刷る</li>
+        <li>洗う → 乾かす → 固める。<b>本番と同じやり方で</b>（固めると少し縮むので、固めてから確かめる）</li>
+        <li>軸を穴に 1 つずつ入れてみる。見るのは、指で押して入り、逆さにしても落ちない穴の数字（＝ちょうどいい）。入らない・工具が要る＝きつい。傾けると落ちる＝ゆるい</li>
+        <li>S（小さい軸）は縦と横、P（ピン）も縦と横、L（大きい軸）と W（車輪の軸）は 1 つずつ。それぞれ「ちょうどいい数字」を教えてもらえれば、本番の部品の穴をその数字に合わせて作り直します</li>
+      </ol>
+      <p class="sub"><b>下線の数字（今の部品と同じ）がちょうどよければ、そのまま本番へ。</b>1 段きつい（15 がちょうどいい）くらいなら、本番の軸を #400 で少し削っても合わせられます。2 段以上違うときは、作り直したデータで刷る方が確実です。塗ると塗料の厚みの分きつくなるので、軸と穴の内側は塗らないか、1 段ゆるい数字を選んでください（推測）。車輪の軸は 8 本を同時に入れるので、1 本ずつの見本より入りにくくなります（推測。迷ったら 1 段ゆるく）。</p>
+    </div>
+    <div>
+      <h3>スライサーの操作（HALOT BOX・1 回目）</h3>
+      <ol class="gol">
+        <li>右の「プリンター（Printer）」の欄で「追加（Add）」→ HALOT-X1 を選ぶ</li>
+        <li>「ファイルを開く（Open File）」で、キット v47 の「form4_job1」の STL 23 個を全部選ぶ。予備の腕も刷るなら「form4_job1_spare」の 2 個も</li>
+        <li><b>向きは変えない</b>（回転・平らに置く・くり抜き・ハニカムは使わない）</li>
+        <li>右の「パラメータ設定（Parameter）」で学校の樹脂を選ぶ。積層ピッチ 0.05mm</li>
+        <li>上の「サポート（Support）」の画面で、全部の部品にサポートを自動で付ける（ボタンの名前は版で違うかもしれない：推測）。土台（ラフト）は付ける</li>
+        <li>左の「自動配置（Automatic layout）」で並べる。部品のふちを造形台の継ぎ目（はずしやすい台の切れ目。V4.6.1.4101 以上で線が出る）の上に置かない（Creality の FAQ）</li>
+        <li>確認：顔にサポートの点がないか（頭を回して見る）。「2D 断面（2D Section）」で、宙に浮いた所がないか</li>
+        <li>スライス（Slice）して、時間と樹脂の量が上のまとめと大きく違わないか見る</li>
+        <li>USB メモリ（3.2 だと速い）か Wi-Fi でプリンターへ送る</li>
+      </ol>
+      <p class="sub">2 回目は「form4_job2」の台座の STL 1 個で同じ手順。台座が斜めに傾いて見えるのが正しい向き（平らに戻さない。戻すとお盆のくぼみ全体が吸盤になる）。CHITUBOX・Lychee でも流れは同じで、機種を HALOT-X1 にして、向きを変えずにサポートだけ付けます。</p>
+    </div>
+    <div>
+      <h3>樹脂の設定（Creality の推奨値）</h3>
+      <table class="gtab">
+        <thead><tr><th>樹脂</th><th>最初の層</th><th>ふつうの層</th></tr></thead>
+        <tbody>
+          <tr><td>ABS-Like（白）</td><td>30 秒</td><td>2.4 秒</td></tr>
+          <tr><td>Rigid 2.0（グレー）</td><td>30 秒</td><td>1.9 秒</td></tr>
+          <tr><td>High Fidelity Model</td><td>30 秒</td><td>1.8 秒</td></tr>
+          <tr><td>水洗い（白／グレー）</td><td>30 秒</td><td>1.7／1.8 秒</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">Creality の HALOT-X1 の推奨値の表から。HALOT BOX には Creality の樹脂の設定が最初から入っています。ほかの会社の樹脂は、その樹脂の推奨値を自分で入れます（HALOT-X1 は光の強さが変えられないので、Creality の樹脂がいちばん無難：FAQ）。</p>
+      <h3>プリンターの注意（Creality の FAQ）</h3>
+      <ul class="gul">
+        <li>樹脂は 500 ml まで（槽の MAX の線）。自動補給の装置がないと、樹脂が切れても止まらない。始める前に、使う量より十分多く入れる</li>
+        <li>部屋の温度は 20〜45℃。寒いと台にくっつかない（冬は暖房を入れる）</li>
+        <li>最初の 2mm ほどは音がするが、ふつう</li>
+        <li>光よけのふたを閉めないと台が下りない</li>
+      </ul>
+    </div>
+    <div>
+      <h3>刷り終わったら</h3>
+      <ul class="gul">
+        <li>固める前の部品と樹脂は素手でさわらない（ニトリル手袋）。IPA は燃えやすいので火の近くで使わない</li>
+        <li>はずしやすい台は、取っ手をゆっくり強めにひねる（速く何度もひねらない：FAQ）</li>
+        <li>洗う：95% 以上のアルコールで。白っぽい・べたつくのは洗い足りない（FAQ）。汚れた液 → きれいな液の 2 回に分けると落ちやすい（よくあるやり方）</li>
+        <li>よく乾かしてから UV で固める。時間は樹脂の説明に従う</li>
+        <li>サポートは根元を少し残してニッパーで切り、やすり（#400 → #800）でならす。腕・指・毛先・ピンはねじらずに切る</li>
+        <li>スカートの空気抜き（腰の差込口の底から右脚の差込口の底へ抜ける直径 2mm の穴）に光が通るか見る。詰まっていたら細い針金で通す</li>
+      </ul>
+    </div>
+    <div>
+      <h3>うまくいかなかったとき（Creality の FAQ）</h3>
+      <ul class="gul">
+        <li>台からはがれる：最初の層の露光を 60 秒にしてみる（うまくいったら少しずつ戻す）。部屋と樹脂が冷えていないか</li>
+        <li>台に樹脂が残る：土台（ラフト）の厚さを 1mm 以上に。継ぎ目の上にふちを置かない</li>
+        <li>「Model file verification error」：機種を HALOT-X1 にしてスライスし直す。スライサーを新しくする</li>
+        <li>底や表面に細かい格子の模様：この方式の光源で出ることがある。やすりでならせる程度のことが多い（推測）</li>
+        <li>途中で失敗した部品だけ刷り直せる（STL は部品ごと）。豊橋の Form 4 で刷る道も残してある（下の手順）</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">出典：Creality の HALOT-X1 の資料（Hardware FAQ・Printing Issues FAQ・Recommended Resin Parameters・HALOT BOX Getting Started Guide）と、Creality の Lychee Slicer 対応の案内。樹脂代は学校の決まりによります。市販の樹脂（1kg 約 ¥4,000〜6,000）で数えると約 ¥700〜1,100（推測）。</p>
+</section>
+
 <section class="box guide" id="form4">
   <h2>豊橋（メイカーズラボとよはし・Form 4）で刷る手順</h2>
   <p class="lead2">試し刷りなしの 1 回で終えるための手順です。データは向きを決めて並べるだけの状態にしてあります（形は v42 と同じ。スカートだけ、組むと見えない空気抜きの穴を 1 本足しました。v44〜v46 で飴を持つ腕・頭・胴・スカート・下ろした腕の触れ合う所と付け根を直しましたが、向き・並べ方・時間は同じです）。ビューアの「印刷の向き（Form 4）」で、造形台に置いた様子とサポートの付く所を見られます。時間・樹脂・料金は見積もりで、当日は PreForm（Formlabs の無料ソフト）が出す数字が正しい数字です。</p>
@@ -587,6 +702,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <section class="compare">
     <h2>元絵・v84・前回との比較</h2>
     <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="school_v48.jpg" alt="学校の HALOT-X1 で刷る準備：1 回目の並べ方の Form 4（200×125mm）と HALOT-X1（211.68×118.37mm）、はめあい見本を真上から見た図" width="1944" height="2384"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="orient_v47.jpg" alt="1 回目の並べ方の、予備の腕なし（v46）と予備の腕つき（v47）：真上とななめ前。緑の台の 2 本が予備の腕" width="1242" height="1076"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_parts_v46.jpg" alt="部品を離して見たときの、直す前（v45）と直した後（v46）：胴の首の穴のまわりと肩・飴を持つ腕と下ろした腕の付け根・スカートの腰と左手の下・頭の下側とうなじ" width="1980" height="1836"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_raw_v46.jpg" alt="色なしの形で見た、直す前（v45）と直した後（v46）：下ろした腕の付け根・飴を持つ腕の付け根・スカートの腰・頭の下側・スカートの左手の跡" width="1680" height="3500"></div>
@@ -625,7 +741,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       <li><span class="tag">スカートの中</span>真下からスカートの中を見上げると、左の太ももの前（フリルの下）に、灰色の小さな破片のような陰が少し残る（前回より減った）。ふつうの角度からは見えない</li>
       <li><span class="tag">横まつ毛</span>元絵では目尻の跳ねの先が顔の横の髪の上まで描かれているが、今は指示どおり顔の範囲だけに描いているので、跳ねは顔のふちで止まる（元絵より少し短く見える）</li>
       <li><span class="tag">台座</span>第2案。飾りの大きさ・数・位置、市松の四角の大きさ、色の濃さは、見てもらってから合わせたい。紫の雲の板の形は参考画像より丸い（波の形は簡単にしている）</li>
-      <li><span class="tag">部品分け</span>「印刷用の部品」の表示は、組んだときに見える面に完成品と同じ絵と色を使い、触れ合う面・差込軸・受け穴を灰色にしている。スカートの上の面（胴をのせる接着面）のふちは v46 でならしたが、後ろに耳のような小さな出っぱりが 2 つ残る。袖の口の中にも細かいギザギザが少し残る（どちらも組むと隠れる所）。v47 で調べると、耳は胴の裾から 0.12〜0.2mm の所に沿う接合面だった。きれいな平らな接着面にするには、腰の合わせ目を平らに切り直す必要があり、合わせ目の作り直しになる（組んだときにすき間が見えるおそれがあるので、今はしない）。試し刷りはしていないので、すき間 0.12mm・軸の余裕（片側 0.10〜0.15mm）は光造形でよく使う値（プリンターによっては調整が要る）</li>
+      <li><span class="tag">部品分け</span>「印刷用の部品」の表示は、組んだときに見える面に完成品と同じ絵と色を使い、触れ合う面・差込軸・受け穴を灰色にしている。スカートの上の面（胴をのせる接着面）のふちは v46 でならしたが、後ろに耳のような小さな出っぱりが 2 つ残る。袖の口の中にも細かいギザギザが少し残る（どちらも組むと隠れる所）。v47 で調べると、耳は胴の裾から 0.12〜0.2mm の所に沿う接合面だった。きれいな平らな接着面にするには、腰の合わせ目を平らに切り直す必要があり、合わせ目の作り直しになる（組んだときにすき間が見えるおそれがあるので、今はしない）。試し刷りはしていないので、すき間 0.12mm・軸の余裕（片側 0.10〜0.15mm）は光造形でよく使う値（プリンターによっては調整が要る）。v48 で、学校のプリンターで確かめるはめあい見本を作った。結果を聞いてから穴を合わせ直す</li>
     </ul>
   </section>
 </div>
@@ -707,9 +823,11 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
 
   // ---- 印刷用の部品の表示 ----
   const EXPLODE = {"skirt": [0.0, 0.045, 0.0], "torso": [0.0062, 0.0597, 0.0], "armL": [0.0129, 0.05, 0.0023], "head": [0.0098, 0.0729, 0.0085], "armR": [-0.0025, 0.0492, 0.0029], "legR": [-0.0042, 0.0338, -0.0013], "legL": [0.0002, 0.0332, -0.002], "skateR": [-0.0086, 0.0228, -0.0033], "skateL": [0.0006, 0.0212, -0.0031], "deco_big_star": [0.0, 0.012, 0.0], "deco_purple_star": [0.0, 0.012, 0.0], "deco_cloud_panel": [0.0, 0.012, 0.0], "deco_lollipop": [0.0, 0.012, 0.0], "deco_ball_red_l": [0.0, 0.012, 0.0], "deco_ball_cream_l": [0.0, 0.012, 0.0], "deco_ball_purple_l": [0.0, 0.012, 0.0], "deco_wrapped_candy": [0.0, 0.012, 0.0], "deco_ball_cream_r": [0.0, 0.012, 0.0], "deco_ball_red_r": [0.0, 0.012, 0.0], "deco_ball_purple_r": [0.0, 0.012, 0.0], "pinR": [0.0, 0.01, 0.0], "pinL": [0.0, 0.01, 0.0]};   // 部品ごとの離す量（m）。組み立ての手順の、外す向きに沿って
-  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null, orientUrl = null;
+  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null, orientUrl = null, halotUrl = null;
   const printLegend = document.getElementById('printLegend');
   const orientLegend = document.getElementById('orientLegend');
+  const halotLegend = document.getElementById('halotLegend');
+  const onPlate = (x) => x === 'orient' || x === 'halot';   // 造形台に並べた表示（離して見る・台座の切り替えは使わない）
   const modeBtns = document.querySelectorAll('.modes button');
   const explodeBox = document.getElementById('explode');
   function sceneOf() {
@@ -719,7 +837,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   let animId = 0;
   function applyExplode(animate) {
     const scene = sceneOf();
-    if (!scene || !scene.traverse || mode === 'figure' || mode === 'orient') return;
+    if (!scene || !scene.traverse || mode === 'figure' || onPlate(mode)) return;
     const nodes = [];
     scene.traverse((o) => { if (EXPLODE[o.name] && !(o.parent && EXPLODE[o.parent.name])) nodes.push(o); });
     const seen = new Set(); const list = nodes.filter((o) => (seen.has(o.name) ? false : (seen.add(o.name), true)));
@@ -748,20 +866,25 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
     modeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === m)));
     printLegend.hidden = m !== 'print';
     orientLegend.hidden = m !== 'orient';
-    if (m === 'parts' || m === 'print' || m === 'orient') {
+    halotLegend.hidden = m !== 'halot';
+    if (m === 'parts' || m === 'print' || onPlate(m)) {
       if (mode === 'figure') lastQ = current || lastQ;
       mode = m;
-      explodeBox.disabled = m === 'orient'; baseBox.disabled = true;
-      if (m === 'orient') explodeBox.checked = false;
+      explodeBox.disabled = onPlate(m); baseBox.disabled = true;
+      if (onPlate(m)) explodeBox.checked = false;
       loading = true;
       try {
-        if (prev === 'orient' && m !== 'orient') { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '20deg 82deg auto'; mv.fieldOfView = '26deg'; }
+        if (onPlate(prev) && !onPlate(m)) { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '20deg 82deg auto'; mv.fieldOfView = '26deg'; }
         if (m === 'parts') {
           if (!partsUrl) partsUrl = 'tsubaki_parts.glb';
           mv.src = partsUrl;
         } else if (m === 'print') {
           if (!printUrl) printUrl = 'tsubaki_print.glb';
           mv.src = printUrl;
+        } else if (m === 'halot') {
+          if (!halotUrl) halotUrl = 'tsubaki_halot.glb';
+          mv.src = halotUrl;
+          mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '0deg 50deg auto'; mv.fieldOfView = '30deg';
         } else {
           if (!orientUrl) orientUrl = 'tsubaki_orient.glb';
           mv.src = orientUrl;
@@ -772,7 +895,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       loading = false;
     } else {
       mode = 'figure'; explodeBox.disabled = true; baseBox.disabled = false; mv.fieldOfView = '26deg';
-      if (prev === 'orient') { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '20deg 82deg auto'; }
+      if (onPlate(prev)) { mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '20deg 82deg auto'; }
       const want = q || lastQ || (small ? 'light' : 'full');
       current = null; await show(want);
     }
