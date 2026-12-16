@@ -117,7 +117,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <header>
     <h1>椿 フィギュア版（受け取ったモデルの形＋v84の中身）</h1>
     <p class="lead">形は受け取ったモデル、顔の絵・飴を持つ手・スケート靴は元絵準拠版（v84）から。元絵と作者の背面ラフに合わせて、元絵にない凹凸を消し、色漏れを直しました。台座は参考画像の作り（第2案）をのせています。ドラッグで回転、ピンチやホイールで拡大できます。スマホ・タブレットでは軽い模型から開きます。</p>
-    <p class="lead"><a href="#form4" style="color: var(--accent); font-weight: 700;">豊橋（Form 4）で刷る手順へ</a></p>
+    <p class="lead"><a href="#mars" style="color: var(--accent); font-weight: 700;">学校（ELEGOO Mars）で刷る手順へ</a>　<a href="#form4" style="color: var(--accent); font-weight: 700;">豊橋（Form 4）で刷る手順へ</a></p>
     <p class="lead"><a href="https://koko0402.github.io/tubaki-viewer/parts.html" style="color: var(--accent); font-weight: 700;">分割版（印刷用の部品 9 個）だけを見るページ（スマホ向け・公開）</a></p>
   </header>
 
@@ -152,13 +152,13 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
           <button type="button" data-mode="parts" aria-pressed="false">印刷用の部品</button>
           <button type="button" data-mode="print" aria-pressed="false">変えた所（v46）</button>
           <button type="button" data-mode="orient" aria-pressed="false">印刷の向き（Form 4）</button>
-          <button type="button" data-mode="halot" aria-pressed="false">学校で刷る（HALOT-X1）</button>
+          <button type="button" data-mode="mars" aria-pressed="false">学校で刷る（Mars）</button>
         </div>
         <label class="toggle" for="explode"><input type="checkbox" id="explode" disabled> <span>部品を差し込む向きに離して見る</span></label>
         <p class="sub">印刷用の部品は、塗る色のまとまりごとに分けたフィギュア 9 個と、台座 12 個（本体と飾り 11 個）、靴の底のピン 2 本です。灰色の所は、となりの部品と触れ合う面（接着面・差込軸・受け穴、髪が肩に乗る所など）で、塗らずに接着します。組むと隠れる所です。飴を持つ腕の腕カバーと髪は接着せず 0.2mm 離してあるので、髪の下になる所も灰色にせず、腕カバーの縞・髪の色で表示しています。肩の髪の下・スカートの左手の下・スカートに触れる腕カバーも接着しないので、まわりと同じ服の色（肩は水色、スカートは赤と水色、腕カバーは黄と黒の縞）で表示しています。</p>
         <p class="sub" id="printLegend" hidden>「変えた所（v46）」は印刷する形そのもの（STL を見やすく軽くしたもの）です。<span class="sw sw-g"></span>灰色＝前の版（v45）と同じ形、<span class="sw sw-o"></span>だいだい色＝今回形を直した所（v45 と比べて 0.05mm 以上）：下ろした腕の付け根（差込軸）、飴を持つ腕の付け根（袖に入る所）、スカートの腰（胴をのせる面のふち）と左手が触れる所、頭の下側（首まわり・うなじ・腕に面した髪の下側）。胴・脚・スケート靴は変えていません。顔の絵と色は省いています。（v45 までのこの表示は、ずっと前の版と比べた変更の合計になっていました。v46 から 1 つ前の版と比べるように直しました）</p>
         <p class="sub" id="orientLegend" hidden>「印刷の向き（Form 4）」は、豊橋の Form 4（造形台 200×125mm）に置くときの向きと並べ方のめやすです。左が 1 回目（フィギュアの部品 9 個・飾り 11 個・ピン 3 本。<span class="sw sw-sp"></span>緑の台の 2 本は予備の腕）、右が 2 回目（台座本体。20°傾けて、机に接する底にサポートを付ける）。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際は PreForm が付ける）。サポートが付く所：<span class="sw sw-o"></span>オレンジ＝見える面（跡をやすりでならす）、<span class="sw sw-b"></span>青＝組むと隠れる面、<span class="sw sw-p"></span>紫＝受け穴・軸、<span class="sw sw-r"></span>赤＝顔（0 か所）。刷る手順は、ページの下の「豊橋で刷る手順」にあります。</p>
-        <p class="sub" id="halotLegend" hidden>「学校で刷る（HALOT-X1）」は、学校の光造形プリンター（造形台 211.68×118.37mm）に置くときの並べ方のめやすです。左から、<b>試し刷り</b>（<span class="sw sw-f"></span>青緑＝はめあい見本 14 個。サポートなしで台にじかに置く）、<b>1 回目</b>（フィギュアの部品 9 個・飾り 11 個・ピン 3 本。<span class="sw sw-sp"></span>緑の台の 2 本は予備の腕）、<b>2 回目</b>（台座本体。20°傾ける）。部品の向きは Form 4 と同じです。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際はスライサーが付ける）。サポートが付く所の色は「印刷の向き（Form 4）」と同じ。刷る手順は、ページの下の「学校（HALOT-X1）で刷る手順」にあります。</p>
+        <p class="sub" id="marsLegend" hidden>「学校で刷る（Mars）」は、学校の光造形プリンター ELEGOO Mars（造形台 120.96×68.04mm）に置くときの並べ方のめやすです。台が小さいので 5 回に分けます。左から、<b>試し刷り</b>（<span class="sw sw-f"></span>青緑＝はめあい見本 14 個。サポートなしで台にじかに置く）、<b>1 回目</b>（背の高い部品 14 個：脚 2・頭・スカート・雲の板・棒付きの星・ピン 3・小さい飾り 5）、<b>2 回目</b>（背の低い部品 9 個：胴・スケート靴 2・腕 2・渦巻き飴・包みのキャンディ・紫の玉 2）、<b>3 回目</b>（台座本体。60° 起こして立てる）、<b>予備</b>（<span class="sw sw-sp"></span>緑の台の 2 本は腕。折れたときだけ刷る）。台座のほかは、部品の向きは Form 4 と同じです。<span class="sw sw-s"></span>灰色の細い棒＝サポートの柱（めやす。実際は CHITUBOX が付ける）。サポートが付く所の色は「印刷の向き（Form 4）」と同じ。刷る手順は、ページの下の「学校（ELEGOO Mars）で刷る手順」にあります。</p>
       </section>
 
       <section class="box">
@@ -215,25 +215,43 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
       </section>
 
       <section class="box">
-        <h2>今回変えたところ（v34：HALOT BOX の家での練習）</h2>
+        <h2>今回変えたところ（v35：学校の ELEGOO Mars に合わせた）</h2>
+        <ul class="notes">
+          <li><span class="tag">目的</span>学校のプリンターは HALOT-X1 ではなく ELEGOO Mars（初代）だった（本体のラベルの写真で確認）。Mars で刷れるように、並べ方・刷るファイル・手順を作り直す。家では PC に CHITUBOX（無料のスライサー）を入れるだけで、プリンターは要らない</li>
+          <li><span class="tag">形</span>フィギュアと飾りの形・刷る向きは v47 と同じ。台座本体だけ、刷るときの傾きを 20° から 60° に変えた（台に入れるため）。組んだときの見た目は変わらない</li>
+          <li><span class="tag">造形台</span>Mars は 120.96×68.04mm（HALOT-X1 の約 3 分の 1 の広さ）。1 回では入らないので、試し刷り・1 回目・2 回目・3 回目（台座）・予備の 5 回に分けた。表示するものの「学校で刷る（Mars）」で見られる</li>
+          <li><span class="tag">並べ方</span>光造形はいちばん背の高い部品で時間が決まるので、背の高い部品どうし（1 回目 14 個・いちばん高い 57.4mm）と、低い部品どうし（2 回目 9 個・29.9mm）に分けた。部品の外形どうしは 7mm 以上離し、台の端から 4.5mm 内側（説明書の造形範囲 115×65mm の中）に収めた</li>
+          <li><span class="tag">台座</span>直径 96mm の円盤は寝かせると台に入らない。60° 起こすと幅 56.5mm で入る。サポートは下のふちの外側（見える面・約 870mm²）に付くので、跡はやすりでならす。吸盤になる所はいちばん大きくて 15mm²（小さい）</li>
+          <li><span class="tag">はめあい見本</span>14 個を並べ直して 107×58mm にした（HALOT 用の 107×72mm は Mars に入らない）。見本の形と数字は v48 と同じ</li>
+          <li><span class="tag">1 ファイル</span>回ごとに、並べた位置のまま 1 つの STL にまとめた。CHITUBOX で 1 つ開けば並んだ状態になり、サポートも 1 回でまとめて付けられる見込み（推測）。CHITUBOX の Mars の台は長い辺が Y なので、STL もそれに合わせて 90° 回してある（上下の向きは同じ）</li>
+          <li><span class="tag">時間</span>1 層 13 秒（露光 8 秒＋台の上げ下げ 5 秒。説明書の初めの値）で計算すると、試し刷り 約 1時間05分・1 回目 約 4時間35分・2 回目 約 2時間35分・3 回目 約 6時間42分。合わせて約 15 時間（13〜17 時間、推測）。Mars は遅い機種なので、HALOT-X1 の見積もり（約 4 時間半）の 3 倍ほどかかる</li>
+          <li><span class="tag">樹脂</span>合わせて約 164 ml（サポートの分は推測。予備を刷ると約 3 ml 増える）</li>
+          <li><span class="tag">手順</span>ページの下の手順を「学校（ELEGOO Mars）で刷る手順」に書き直した。家での練習ガイドも CHITUBOX 用に作り直した（<a href="https://claude.ai/artifact/StN6mFQnCU1vxFdW46yA8o" target="_blank" rel="noopener">CHITUBOX の練習と学校の流れ</a>・別のページ）。HALOT BOX のガイドは使わない</li>
+          <li><span class="tag">確認</span>5 つの STL はどれも閉じた立体で、中の部品の数は 14・14・9・1・2。部品の外形はどれも 59×112mm の中に入っている。並べた図で部品どうしが重ならないことも見た</li>
+          <li><span class="tag">キット</span>学校用キット v49（2 つの zip）を作り、HALOT-X1 用の v48 の zip は消した</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>その前（v34：HALOT BOX の家での練習。機種が違ったので使わない）</h2>
         <ul class="notes">
           <li><span class="tag">目的</span>「PreForm は使えないの？」への対応。PreForm は Formlabs のプリンター専用で、学校の HALOT-X1 には使えない。代わりに家の PC に HALOT BOX（Creality の無料のスライサー）を入れて、学校で刷る前の準備を家で全部できるようにする</li>
           <li><span class="tag">形</span>フィギュア・台座・はめあい見本の形と向きは v33 と同じ（STL も同じファイル）</li>
           <li><span class="tag">練習ガイド</span><a href="https://claude.ai/artifact/4q6k9a3NEQhURYsXL1U5bJ" target="_blank" rel="noopener">HALOT BOX の練習と学校の流れ</a>（別のページ）。入れ方、練習 4 つ（はめあい見本・1 回目・台座・わざと間違える）、見る所の目安、記録シート、試し刷りの日と本番の日の時間割。チェックと記録はその端末に残る</li>
-          <li><span class="tag">直した所</span>HALOT BOX は部品をまとめてサポートを付けられない（Creality の FAQ）。v33 の手順に「全部の部品にサポートを自動で付ける」と書いていたのを「1 つずつ付ける（25 回）」に直した（下の「学校（HALOT-X1）で刷る手順」と README_school.txt）。学校でいきなりやると 1 時間近くかかる見込み（推測）なので、家で 1 回やっておくのがいちばん効く</li>
+          <li><span class="tag">直した所</span>HALOT BOX は部品をまとめてサポートを付けられない（Creality の FAQ）。v33 の手順に「全部の部品にサポートを自動で付ける」と書いていたのを「1 つずつ付ける（25 回）」に直した（v34 の手順と README_school.txt。v35 で Mars の手順に置き換えた）。学校でいきなりやると 1 時間近くかかる見込み（推測）なので、家で 1 回やっておくのがいちばん効く</li>
           <li><span class="tag">キット</span>学校用キット v48 の zip に、同じ内容のテキスト版「HALOT_BOX_練習と学校の流れ.txt」を足した（zip の名前はそのまま）</li>
           <li><span class="tag">確認</span>本番の STL 26 個はどれも閉じた立体で、HALOT BOX の修復は要らない。練習ガイドは幅 400px でも横にはみ出さない</li>
         </ul>
       </section>
 
       <section class="box">
-        <h2>その前（v33：学校の HALOT-X1 で刷る準備）</h2>
+        <h2>その前（v33：学校の HALOT-X1 で刷る準備。機種が違ったので使わない）</h2>
         <ul class="notes">
           <li><span class="tag">目的</span>「基本学校でやりたい」への対応。学校の光造形プリンター（HALOT-X1 の予定）で、失敗を少なく刷れるようにする</li>
           <li><span class="tag">形</span>フィギュアと台座の形・部品の向きは v47 と同じ（STL も同じファイル）。組んだときの見た目も v47 と同じ</li>
           <li><span class="tag">はめあい見本</span>本番の前に刷る小さな見本 14 個を作った（約 30 分・樹脂 約 23ml・サポートなし）。差込軸 4 種類（小さい楕円＝首・腕・足首、大きい楕円＝腰・脚の付け根、車輪の軸、台のピン）の穴を、すき間 0.05〜0.25mm の 5 段で並べ、数字を浮き彫りにした。軸の太さ・長さ・先の面取り、穴の深さ・入口の広げ方は本物と同じ作り方。本番で横向きに刷られる穴（足首・車輪・靴の側のピン）は、見本も横向きに刷る</li>
-          <li><span class="tag">並べ方</span>HALOT-X1 の造形台（211.68×118.37mm）に、試し刷り・1 回目・2 回目を並べた。1 回目は予備の腕も入れて全部入る（台の約 52%）。表示するものの「学校で刷る（HALOT-X1）」で見られる</li>
-          <li><span class="tag">手順</span>ページの下に「学校（HALOT-X1）で刷る手順」を足した（先生に聞くこと・試し刷りの見方・HALOT BOX の操作・樹脂の設定・注意）。同じ内容をキット v48 の README_school.txt にも入れた</li>
+          <li><span class="tag">並べ方</span>HALOT-X1 の造形台（211.68×118.37mm）に、試し刷り・1 回目・2 回目を並べた。1 回目は予備の腕も入れて全部入る（台の約 52%）。v35 で Mars の並べ方に置き換えた</li>
+          <li><span class="tag">手順</span>ページの下に「学校（HALOT-X1）で刷る手順」を足した（v35 で Mars の手順に置き換えた）（先生に聞くこと・試し刷りの見方・HALOT BOX の操作・樹脂の設定・注意）。同じ内容をキット v48 の README_school.txt にも入れた</li>
           <li><span class="tag">時間</span>光造形は、いちばん背の高い部品で時間が決まる。1 回目 約 2時間20分・2 回目 約 1時間48分（推測。1 層 5.5〜7.5 秒として計算）。Form 4 の見積もり（1時間46分・1時間21分）より長めに見ている</li>
           <li><span class="tag">確認</span>見本はどれも閉じた立体。穴と軸の寸法を断面で測り、設計どおり（例：小さい軸 3.60×2.88mm に対して穴 3.70〜4.10mm）。浮き彫りの文字の線は 0.5mm 以上。1 回目の部品の STL は v47 のキットと同じファイル（中身を照合）</li>
         </ul>
@@ -507,105 +525,114 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
     </aside>
   </div>
 
-<section class="box guide" id="halot">
-  <h2>学校（HALOT-X1）で刷る手順</h2>
-  <p class="lead2">学校の光造形プリンター（Creality HALOT-X1 の予定）で刷るための手順です。部品のデータは豊橋用の印刷キット v47 の STL をそのまま使います（フォルダ名は form4_job1 のままですが、向きは光造形ならどの機種でも同じです）。HALOT-X1 の造形台（211.68×118.37mm）にも 1 回目の 25 個が全部入ります。並べた様子はビューアの「学校で刷る（HALOT-X1）」で見られます。時間と樹脂は見積もり（推測）で、スライスしたあとにスライサーが出す数字が正しい数字です。</p>
-  <div class="warn"><b>いちばん大事な所：</b>①最初に「はめあい見本」だけを刷って、差込軸の入り具合を確かめる（約 30 分）。②スライサーでは機種に <b>HALOT-X1</b> を選び、機種の設定（解像度など）は変えない。違う機種で作ったファイルは「Model file verification error」で読めない（Creality の FAQ）。③STL の<b>向きは変えない</b>（回転・「平らに置く」・くり抜きは使わない）。サポートと並べ方だけ自動で作る。</div>
-  <p class="lead2"><b>家での練習：</b><a href="https://claude.ai/artifact/4q6k9a3NEQhURYsXL1U5bJ" target="_blank" rel="noopener">HALOT BOX の練習と学校の流れ</a>（別のページ）。家の PC に HALOT BOX（無料）を入れて、見本・1 回目・台座のデータを作り、時間と樹脂を記録しておく手順と、試し刷りの日・本番の日の時間割です。PreForm は Formlabs のプリンター専用なので、学校の HALOT-X1 には使えません。</p>
+<section class="box guide" id="mars">
+  <h2>学校（ELEGOO Mars）で刷る手順</h2>
+  <p class="lead2">学校の光造形プリンター ELEGOO Mars（初代）で刷るための手順です。スライサー（刷るためのデータを作るソフト）は CHITUBOX（無料）を使います。家の PC に CHITUBOX を入れれば、プリンターがなくても、サポートを付けてスライスし、時間と樹脂の数字を見るところまで家でできます。学校では、作ったファイルを USB メモリでプリンターに挿して刷ります。データは学校用キット v49 の STL（回ごとに 1 つ）。並べた様子はビューアの「学校で刷る（Mars）」で見られます。時間と樹脂は見積もり（推測）で、スライスのあとに CHITUBOX が出す数字の方が正しい数字です。</p>
+  <div class="warn"><b>いちばん大事な所：</b>①最初に「はめあい見本」だけを刷って、差込軸の入り具合を確かめる（約 1 時間）。②CHITUBOX ではプリンターに <b>ELEGOO MARS</b> を選び、解像度と大きさの設定は変えない（CHITUBOX の説明）。MARS PRO・MARS 2 PRO など名前の似た機種と間違えない。③STL の<b>向きと位置は変えない</b>（回転・自動配置・くり抜きは使わない）。サポートだけ付ける。</div>
+  <p class="lead2"><b>家での練習：</b><a href="https://claude.ai/artifact/StN6mFQnCU1vxFdW46yA8o" target="_blank" rel="noopener">CHITUBOX の練習と学校の流れ</a>（別のページ）。家の PC に CHITUBOX を入れて、5 回分のデータを作り、時間と樹脂を記録しておく手順と、学校で刷る日の流れです。<b>家に 3D プリンターは要りません。</b></p>
   <div class="gcols">
     <div>
       <h3>ひと目でわかるまとめ</h3>
       <dl class="gdl">
-        <dt>刷る回数</dt><dd>3 回（試し刷り → 1 回目 → 2 回目）。同じ日でなくてよい</dd>
-        <dt>試し刷り</dt><dd>はめあい見本 14 個（サポートなし）<br>約 33 分（28〜37 分）・樹脂 約 23 ml</dd>
-        <dt>1 回目</dt><dd>フィギュア 9・飾り 11・ピン 3（＋予備の腕 2）<br>約 2時間20分（1時間59分〜2時間41分）・約 58 ml</dd>
-        <dt>2 回目</dt><dd>台座本体（20°傾ける）<br>約 1時間48分（1時間32分〜2時間04分）・約 85 ml</dd>
-        <dt>樹脂の合計</dt><dd>約 170 ml（サポートの分は推測）</dd>
-        <dt>積層ピッチ</dt><dd>0.05 mm（スライサーの初めの値。見積もりもこの設定）</dd>
+        <dt>刷る回数</dt><dd>4 回＋予備（試し刷り → 1 回目 → 2 回目 → 3 回目）。1 日 1 回ずつでよい</dd>
+        <dt>試し刷り</dt><dd>はめあい見本 14 個（サポートなし）<br>約 1時間05分（56分〜1時間14分）・樹脂 約 23 ml</dd>
+        <dt>1 回目</dt><dd>背の高い部品 14 個（脚 2・頭・スカート・雲の板・棒付きの星・ピン 3・小さい飾り 5）<br>約 4時間35分（3時間53分〜5時間16分）・約 38 ml</dd>
+        <dt>2 回目</dt><dd>背の低い部品 9 個（胴・スケート靴 2・腕 2・渦巻き飴・包みのキャンディ・紫の玉 2）<br>約 2時間35分（2時間13分〜2時間59分）・約 18 ml</dd>
+        <dt>3 回目</dt><dd>台座本体（60° 起こして立てる）<br>約 6時間42分（5時間41分〜7時間43分）・約 85 ml</dd>
+        <dt>予備</dt><dd>腕 2 本（折れたときだけ）<br>約 1時間44分・約 3 ml</dd>
+        <dt>合計</dt><dd>約 15 時間（13〜17 時間）・樹脂 約 164 ml（予備を除く）</dd>
+        <dt>設定</dt><dd>層 0.05mm・露光 8 秒・最初の 5 層は 60 秒（説明書の初めの値。学校の樹脂で変わる）</dd>
       </dl>
-      <p class="sub">時間は「高さ ÷ 0.05mm × 1 層 5.5〜7.5 秒」と、最初の 5 層の長い露光から出した推測です。光造形は、台に並べた数ではなく、いちばん背の高い部品の高さで時間が決まります。</p>
+      <p class="sub">時間は「（部品の高さ＋5mm）÷ 0.05mm × 1 層 11〜15 秒」と、最初の 5 層の 60 秒から出した推測です。Mars は 1 層ごとに台を 5mm 持ち上げて戻すので、その約 5 秒も入れています。光造形は、台に並べた数ではなく、いちばん背の高い部品の高さで時間が決まります。</p>
     </div>
     <div>
       <h3>先生に聞くこと</h3>
       <ul class="gul">
-        <li>機種名（本体のラベル）：HALOT-X1・X1 Neo・X1 Max のどれか。Neo と Max は造形台の大きさが違うので、分かれば並べ方を作り直す</li>
-        <li>スライサー（HALOT BOX・CHITUBOX・Lychee Slicer のどれか）と、学校のパソコンを使ってよいか。HALOT BOX は V4.6.1.4101 以上が要る。CHITUBOX はプリンターに付いてきた USB メモリの版を使う（どちらも Creality の FAQ）</li>
-        <li>樹脂の種類と色。折れにくい ABS-Like があればそれがよい。色はグレーか白（塗りやすい）。樹脂代はだれが払うか（約 170 ml）</li>
-        <li>洗う液（IPA＝95% 以上のアルコール。水洗い樹脂なら水）と、固める UV の道具があるか</li>
-        <li>刷っている間（最長 2時間40分ほど）その場を離れてよいか。放課後に刷ってよいか</li>
-        <li>手袋・換気・残った樹脂の片付け方（学校の決まり）</li>
+        <li>学校の樹脂の名前と、露光の秒数（ふつうの層・最初の層）。分からなければ、プリンターの USB メモリに前に刷ったファイルが残っていないか（CHITUBOX で開くと設定が見られる：推測）</li>
+        <li>長い回（3 回目の台座は約 7 時間）を、放課後から動かしたままにしてよいか。だめなら「時間を短くしたいとき」のやり方を相談する</li>
+        <li>洗う液（95% 以上の IPA かエタノール。水洗い樹脂なら水）と、固める UV の道具があるか</li>
+        <li>プリンターに使う USB メモリ（プリンターに付いてきたもの）と、学校の PC に CHITUBOX が入っているか</li>
+        <li>樹脂代（約 164 ml）と、手袋・マスク・換気・残った樹脂の片付けの決まり</li>
+        <li>ほかの 3D プリンター（糸を溶かして積むタイプ）があるか。写真のオレンジの立方体はそのタイプで刷ったものに見える（推測）。あれば台座はそちらで刷る道もある</li>
       </ul>
     </div>
     <div>
       <h3>試し刷り（はめあい見本）</h3>
       <ol class="gol">
-        <li>キット v48 の「fit_test」フォルダの <b>fit_test_all.stl</b> を開く（14 個が 1 つのファイルに並んでいる）</li>
+        <li>キット v49 の <b>mars_job0_fit.stl</b> を開く（14 個が 1 つのファイルに並んでいる）</li>
         <li>サポートは付けない。台にじかに置いたまま（持ち上げない）</li>
-        <li>樹脂の設定は学校の樹脂のもの（下の「樹脂の設定」）。スライスして刷る</li>
+        <li>学校の樹脂の設定でスライスして刷る</li>
         <li>洗う → 乾かす → 固める。<b>本番と同じやり方で</b>（固めると少し縮むので、固めてから確かめる）</li>
         <li>軸を穴に 1 つずつ入れてみる。見るのは、指で押して入り、逆さにしても落ちない穴の数字（＝ちょうどいい）。入らない・工具が要る＝きつい。傾けると落ちる＝ゆるい</li>
-        <li>S（小さい軸）は縦と横、P（ピン）も縦と横、L（大きい軸）と W（車輪の軸）は 1 つずつ。それぞれ「ちょうどいい数字」を教えてもらえれば、本番の部品の穴をその数字に合わせて作り直します</li>
+        <li>S（小さい軸）は縦と横、P（ピン）も縦と横、L（大きい軸）と W（車輪の軸）は 1 つずつ。「S 縦 10・S 横 15・L 15・W 15・P 縦 10・P 横 15」の形で教えてもらえれば、本番の部品の穴をその数字に合わせて作り直します</li>
       </ol>
       <p class="sub"><b>下線の数字（今の部品と同じ）がちょうどよければ、そのまま本番へ。</b>1 段きつい（15 がちょうどいい）くらいなら、本番の軸を #400 で少し削っても合わせられます。2 段以上違うときは、作り直したデータで刷る方が確実です。塗ると塗料の厚みの分きつくなるので、軸と穴の内側は塗らないか、1 段ゆるい数字を選んでください（推測）。車輪の軸は 8 本を同時に入れるので、1 本ずつの見本より入りにくくなります（推測。迷ったら 1 段ゆるく）。</p>
     </div>
     <div>
-      <h3>スライサーの操作（HALOT BOX・1 回目）</h3>
+      <h3>スライサーの操作（CHITUBOX・1 回目）</h3>
       <ol class="gol">
-        <li>右の「プリンター（Printer）」の欄で「追加（Add）」→ HALOT-X1 を選ぶ</li>
-        <li>「ファイルを開く（Open File）」で、キット v47 の「form4_job1」の STL 23 個を全部選ぶ。予備の腕も刷るなら「form4_job1_spare」の 2 個も</li>
-        <li><b>向きは変えない</b>（回転・平らに置く・くり抜き・ハニカムは使わない）</li>
-        <li>右の「パラメータ設定（Parameter）」で学校の樹脂を選ぶ。積層ピッチ 0.05mm</li>
-        <li>上の「サポート（Support）」の画面で、部品を 1 つずつ選んでサポートを自動で付ける。HALOT BOX は部品をまとめて付けられない（Creality の FAQ）ので、25 回くり返す（ボタンの名前は版で違うかもしれない：推測）。土台（ラフト）は付ける</li>
-        <li>左の「自動配置（Automatic layout）」で並べる。部品のふちを造形台の継ぎ目（はずしやすい台の切れ目。V4.6.1.4101 以上で線が出る）の上に置かない（Creality の FAQ）</li>
-        <li>確認：顔にサポートの点がないか（頭を回して見る）。「2D 断面（2D Section）」で、宙に浮いた所がないか</li>
-        <li>スライス（Slice）して、時間と樹脂の量が上のまとめと大きく違わないか見る</li>
-        <li>USB メモリ（3.2 だと速い）か Wi-Fi でプリンターへ送る</li>
+        <li>プリンターの欄の「+」から、ELEGOO の <b>ELEGOO MARS</b> を足す。解像度（1440×2560）と大きさ（68.04×120.96×150mm）は変えない</li>
+        <li>左上のメニューの「Open（開く）」で、キット v49 の <b>mars_job1.stl</b> を開く。14 個が並んだ状態で出る</li>
+        <li><b>向きと位置は変えない</b>（回転・自動配置・くり抜きは使わない）。台からはみ出して見えるときだけ、Z 軸（上下の軸）まわりに 90° 回す。上下は変えない</li>
+        <li>設定の画面で学校の樹脂の露光を入れる。層は 0.05mm</li>
+        <li>右上のサポートの画面へ。太さは Medium（中）、「+All（全部の面）」で自動で付ける。1 つのファイルなので、14 個にまとめて付く見込み（推測）</li>
+        <li>確認：頭を回して、顔にサポートの点がないか。どの部品もサポートの上にのっているか（付いていない部品があれば、その部品に手で足す）</li>
+        <li>右下の「Slice（スライス）」→ 時間と樹脂の量が上のまとめと大きく違わないか見る</li>
+        <li>「Save（保存）」で、いったん PC に保存してから USB メモリへコピーする（USB へ直接保存しない：CHITUBOX の説明）。ファイル名は半角英数字で短く（例 job1）：推測</li>
+        <li>USB をプリンターに挿し、ファイルを選んで刷る</li>
       </ol>
-      <p class="sub">2 回目は「form4_job2」の台座の STL 1 個で同じ手順。台座が斜めに傾いて見えるのが正しい向き（平らに戻さない。戻すとお盆のくぼみ全体が吸盤になる）。CHITUBOX・Lychee でも流れは同じで、機種を HALOT-X1 にして、向きを変えずにサポートだけ付けます。</p>
+      <p class="sub">2 回目は mars_job2.stl、3 回目は mars_job3_base.stl で同じ手順。<b>台座は 60° 傾いて立っているのが正しい向き</b>（寝かせると台に入らないうえ、お盆のくぼみ全体が吸盤になる）。台座のサポートは下のふちの外側に多く付くので、跡はやすりでならします。予備の腕は mars_spare.stl（腕が折れたときだけ）。</p>
     </div>
     <div>
-      <h3>樹脂の設定（Creality の推奨値）</h3>
+      <h3>樹脂の設定（ELEGOO の説明書の初めの値）</h3>
       <table class="gtab">
-        <thead><tr><th>樹脂</th><th>最初の層</th><th>ふつうの層</th></tr></thead>
+        <thead><tr><th>項目</th><th>初めの値</th><th>変えてよい幅</th></tr></thead>
         <tbody>
-          <tr><td>ABS-Like（白）</td><td>30 秒</td><td>2.4 秒</td></tr>
-          <tr><td>Rigid 2.0（グレー）</td><td>30 秒</td><td>1.9 秒</td></tr>
-          <tr><td>High Fidelity Model</td><td>30 秒</td><td>1.8 秒</td></tr>
-          <tr><td>水洗い（白／グレー）</td><td>30 秒</td><td>1.7／1.8 秒</td></tr>
+          <tr><td>層の厚さ</td><td>0.05 mm</td><td>—</td></tr>
+          <tr><td>ふつうの層の露光</td><td>8 秒</td><td>6〜15 秒</td></tr>
+          <tr><td>最初の層の数</td><td>5 層</td><td>3〜6 層</td></tr>
+          <tr><td>最初の層の露光</td><td>60 秒</td><td>30〜80 秒</td></tr>
+          <tr><td>台の持ち上げ</td><td>5 mm・100 mm/分</td><td>—</td></tr>
         </tbody>
       </table>
-      <p class="sub">Creality の HALOT-X1 の推奨値の表から。HALOT BOX には Creality の樹脂の設定が最初から入っています。ほかの会社の樹脂は、その樹脂の推奨値を自分で入れます（HALOT-X1 は光の強さが変えられないので、Creality の樹脂がいちばん無難：FAQ）。</p>
-      <h3>プリンターの注意（Creality の FAQ）</h3>
+      <p class="sub">樹脂の会社が Mars 用の値を出していれば、そちらを使います（ELEGOO のサポートのページにも樹脂ごとの設定の表があります）。学校の樹脂が分からないときは、初めの値で試し刷りしてみて、はがれる・形がだれるときに変えます。</p>
+      <h3>プリンターの注意（ELEGOO の説明書）</h3>
       <ul class="gul">
-        <li>樹脂は 500 ml まで（槽の MAX の線）。自動補給の装置がないと、樹脂が切れても止まらない。始める前に、使う量より十分多く入れる</li>
-        <li>部屋の温度は 20〜45℃。寒いと台にくっつかない（冬は暖房を入れる）</li>
-        <li>最初の 2mm ほどは音がするが、ふつう</li>
-        <li>光よけのふたを閉めないと台が下りない</li>
+        <li>樹脂は槽の 3 分の 1 ほどまで入れる。足りなくなりそうなら、一時停止（Pause）→ 樹脂を足す → 再開（Print）。台座の回（約 85 ml）は途中で 1 度見る（推測）</li>
+        <li>刷る前に、台の水平（レベリング）が合っているか先生に見てもらう。くっつかないときのいちばん多い原因（説明書の FAQ）</li>
+        <li>槽の底のフィルムに傷・穴・たるみがないか見る。たるみや本体の揺れは層が割れる原因（説明書の FAQ）</li>
+        <li>2019 年ごろの機種なので、液晶やフィルムが傷んでいることがある。試し刷りで見本の数字がきれいに出るかで分かる（推測）</li>
       </ul>
     </div>
     <div>
       <h3>刷り終わったら</h3>
       <ul class="gul">
-        <li>固める前の部品と樹脂は素手でさわらない（ニトリル手袋）。IPA は燃えやすいので火の近くで使わない</li>
-        <li>はずしやすい台は、取っ手をゆっくり強めにひねる（速く何度もひねらない：FAQ）</li>
-        <li>洗う：95% 以上のアルコールで。白っぽい・べたつくのは洗い足りない（FAQ）。汚れた液 → きれいな液の 2 回に分けると落ちやすい（よくあるやり方）</li>
+        <li>固める前の部品と樹脂は素手でさわらない（ニトリル手袋・マスク：説明書）。IPA・エタノールは燃えやすいので火の近くで使わない</li>
+        <li>洗う：95% 以上の IPA かエタノール（説明書）。水洗い樹脂なら水。汚れた液 → きれいな液の 2 回に分けると落ちやすい（よくあるやり方）</li>
         <li>よく乾かしてから UV で固める。時間は樹脂の説明に従う</li>
         <li>サポートは根元を少し残してニッパーで切り、やすり（#400 → #800）でならす。腕・指・毛先・ピンはねじらずに切る</li>
-        <li>スカートの空気抜き（腰の差込口の底から右脚の差込口の底へ抜ける直径 2mm の穴）に光が通るか見る。詰まっていたら細い針金で通す</li>
+        <li>スカートの空気抜き（直径 2mm の穴）に光が通るか見る。詰まっていたら細い針金で通す</li>
+        <li>失敗した回のあとは、槽の樹脂をこしてかけらを取る。48 時間以上使わないなら、樹脂はボトルに戻す（説明書）</li>
       </ul>
     </div>
     <div>
-      <h3>うまくいかなかったとき（Creality の FAQ）</h3>
+      <h3>うまくいかなかったとき</h3>
       <ul class="gul">
-        <li>台からはがれる：最初の層の露光を 60 秒にしてみる（うまくいったら少しずつ戻す）。部屋と樹脂が冷えていないか</li>
-        <li>台に樹脂が残る：土台（ラフト）の厚さを 1mm 以上に。継ぎ目の上にふちを置かない</li>
-        <li>「Model file verification error」：機種を HALOT-X1 にしてスライスし直す。スライサーを新しくする</li>
-        <li>底や表面に細かい格子の模様：この方式の光源で出ることがある。やすりでならせる程度のことが多い（推測）</li>
-        <li>途中で失敗した部品だけ刷り直せる（STL は部品ごと）。豊橋の Form 4 で刷る道も残してある（下の手順）</li>
+        <li>台にくっつかない：最初の層の露光を長くする（60 → 70〜80 秒）か、最初の層の数を 6 にする。台の水平を合わせ直す（説明書の FAQ）</li>
+        <li>途中で層が割れる・ずれる：本体が揺れていないか、槽のフィルムがゆるんでいないか（説明書の FAQ）</li>
+        <li>プリンターでファイルが読めない：機種が ELEGOO MARS になっているか見て、スライスし直す。それでもだめなら学校の PC の CHITUBOX で作り直す（USB には STL も入れて行く：推測）</li>
+        <li>細かい所がつぶれる・太る：露光が長すぎる。1 秒ずつ短くする（推測）</li>
+        <li>失敗した部品だけ刷り直せる：部品ごとの STL は v47 のキットにある（向きは同じ。Mars の台に収まるよう位置だけ動かす）</li>
+      </ul>
+      <h3>時間を短くしたいとき（どれも推測）</h3>
+      <ul class="gul">
+        <li>台座を層 0.1mm で刷る：層の数が半分になり、約 4 時間。台座は細かい形が少ないので見た目の差は小さい見込み。ただし露光を長くする必要があるので、先生と相談する</li>
+        <li>台座をほかのプリンターで刷る：糸を溶かして積むタイプがあれば、台座を平らに置いて刷れる。その場合はピンの穴などを広げた台座のデータを作るので、教えてください</li>
+        <li>予備の腕は、腕が折れたときだけ刷る</li>
       </ul>
     </div>
   </div>
-  <p class="sub">出典：Creality の HALOT-X1 の資料（Hardware FAQ・Printing Issues FAQ・Recommended Resin Parameters・HALOT BOX Getting Started Guide）と、Creality の Lychee Slicer 対応の案内。樹脂代は学校の決まりによります。市販の樹脂（1kg 約 ¥4,000〜6,000）で数えると約 ¥700〜1,100（推測）。</p>
+  <p class="sub">出典：ELEGOO Mars の説明書（2020-07-23 版・英語。日本語版もある）、ELEGOO の Mars の製品ページとサポートのページ、CHITUBOX の公式の説明（入れ方・使い始め・サポート）。樹脂代は学校の決まりによります。市販の樹脂（1kg 約 ¥3,500〜6,000）で数えると約 ¥600〜1,100（推測）。</p>
 </section>
 
 <section class="box guide" id="form4">
@@ -715,6 +742,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
   <section class="compare">
     <h2>元絵・v84・前回との比較</h2>
     <p>元絵と作者の背面ラフ以外は、どれも実際のビューアで同じ角度から撮った画像です。</p>
+    <div class="scroll"><img loading="lazy" decoding="async" src="school_v49.jpg" alt="学校の ELEGOO Mars で刷る並べ方：Mars の造形台（120.96×68.04mm）に置いた試し刷り・1 回目・2 回目・3 回目（台座）・予備を真上から見た図と、HALOT-X1 の予定だったころの並べ方" width="1800" height="2475"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="school_v48.jpg" alt="学校の HALOT-X1 で刷る準備：1 回目の並べ方の Form 4（200×125mm）と HALOT-X1（211.68×118.37mm）、はめあい見本を真上から見た図" width="1944" height="2384"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="orient_v47.jpg" alt="1 回目の並べ方の、予備の腕なし（v46）と予備の腕つき（v47）：真上とななめ前。緑の台の 2 本が予備の腕" width="1242" height="1076"></div>
     <div class="scroll"><img loading="lazy" decoding="async" src="compare_parts_v46.jpg" alt="部品を離して見たときの、直す前（v45）と直した後（v46）：胴の首の穴のまわりと肩・飴を持つ腕と下ろした腕の付け根・スカートの腰と左手の下・頭の下側とうなじ" width="1980" height="1836"></div>
@@ -836,11 +864,11 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
 
   // ---- 印刷用の部品の表示 ----
   const EXPLODE = {"skirt": [0.0, 0.045, 0.0], "torso": [0.0062, 0.0597, 0.0], "armL": [0.0129, 0.05, 0.0023], "head": [0.0098, 0.0729, 0.0085], "armR": [-0.0025, 0.0492, 0.0029], "legR": [-0.0042, 0.0338, -0.0013], "legL": [0.0002, 0.0332, -0.002], "skateR": [-0.0086, 0.0228, -0.0033], "skateL": [0.0006, 0.0212, -0.0031], "deco_big_star": [0.0, 0.012, 0.0], "deco_purple_star": [0.0, 0.012, 0.0], "deco_cloud_panel": [0.0, 0.012, 0.0], "deco_lollipop": [0.0, 0.012, 0.0], "deco_ball_red_l": [0.0, 0.012, 0.0], "deco_ball_cream_l": [0.0, 0.012, 0.0], "deco_ball_purple_l": [0.0, 0.012, 0.0], "deco_wrapped_candy": [0.0, 0.012, 0.0], "deco_ball_cream_r": [0.0, 0.012, 0.0], "deco_ball_red_r": [0.0, 0.012, 0.0], "deco_ball_purple_r": [0.0, 0.012, 0.0], "pinR": [0.0, 0.01, 0.0], "pinL": [0.0, 0.01, 0.0]};   // 部品ごとの離す量（m）。組み立ての手順の、外す向きに沿って
-  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null, orientUrl = null, halotUrl = null;
+  let mode = 'figure', lastQ = null, partsUrl = null, printUrl = null, orientUrl = null, marsUrl = null;
   const printLegend = document.getElementById('printLegend');
   const orientLegend = document.getElementById('orientLegend');
-  const halotLegend = document.getElementById('halotLegend');
-  const onPlate = (x) => x === 'orient' || x === 'halot';   // 造形台に並べた表示（離して見る・台座の切り替えは使わない）
+  const marsLegend = document.getElementById('marsLegend');
+  const onPlate = (x) => x === 'orient' || x === 'mars';   // 造形台に並べた表示（離して見る・台座の切り替えは使わない）
   const modeBtns = document.querySelectorAll('.modes button');
   const explodeBox = document.getElementById('explode');
   function sceneOf() {
@@ -879,7 +907,7 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
     modeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === m)));
     printLegend.hidden = m !== 'print';
     orientLegend.hidden = m !== 'orient';
-    halotLegend.hidden = m !== 'halot';
+    marsLegend.hidden = m !== 'mars';
     if (m === 'parts' || m === 'print' || onPlate(m)) {
       if (mode === 'figure') lastQ = current || lastQ;
       mode = m;
@@ -894,9 +922,9 @@ ul.notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px
         } else if (m === 'print') {
           if (!printUrl) printUrl = 'tsubaki_print.glb';
           mv.src = printUrl;
-        } else if (m === 'halot') {
-          if (!halotUrl) halotUrl = 'tsubaki_halot.glb';
-          mv.src = halotUrl;
+        } else if (m === 'mars') {
+          if (!marsUrl) marsUrl = 'tsubaki_mars.glb';
+          mv.src = marsUrl;
           mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '0deg 50deg auto'; mv.fieldOfView = '30deg';
         } else {
           if (!orientUrl) orientUrl = 'tsubaki_orient.glb';
